@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Your Vocabulary 4</title>
+<style>
+:root{--teal:#ffd3d3;--teal2:#a3324a;--orange:#ea6a1f;--ink:#1d2433;--muted:#667085;--bg:#f7f9fa;--card:#fff;--line:#dde5e8;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--teal);border-bottom:5px solid var(--orange);padding:18px 16px}
+.wrap{max-width:920px;margin:0 auto}
+header h1{margin:0;font-size:1.6rem;cursor:pointer}
+header p{margin:4px 0 0;color:#6b1f2e}
+main{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
+button:hover{border-color:var(--teal2)}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600}
+button.on{background:var(--teal2);border-color:var(--teal2);color:#fff}
+input,select{font:inherit;padding:6px 8px;border:1px solid #b6c2c8;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.unit{text-align:left;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.num{background:var(--teal);border-radius:6px;min-width:34px;text-align:center;font-weight:700;padding:2px 4px}
+.small{color:var(--muted);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.tip{background:var(--teal);border-radius:10px;padding:12px 16px;margin-top:18px}
+.bank{border:2px solid var(--teal2);border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;background:var(--card);position:sticky;top:0;z-index:2;max-height:38vh;overflow:auto}
+.bank button{padding:3px 10px}
+.bank button.used{text-decoration:line-through;opacity:.4}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q b.n{background:var(--teal);border-radius:5px;padding:1px 8px;margin-right:8px}
+.q input.ok,.q select.ok{border-color:var(--ok);background:#ecfdf3}
+.q input.bad,.q select.bad{border-color:var(--bad);background:#fef2f2}
+.fb{font-size:.9rem;margin-left:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button.ok{background:#dcfce7;border-color:var(--ok)}
+.opts button.bad{background:#fee2e2;border-color:var(--bad)}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+.flash .big{font-size:2rem;font-weight:700}
+.emo{font-size:3rem;line-height:1.2}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pics .q{text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.pics select{width:90%}
+.cwbox{overflow:auto;padding-bottom:8px}
+.cw{border-collapse:collapse}
+.cw td{width:32px;height:32px;padding:0;position:relative}
+.cw td.c{border:1px solid #475467;background:#fff}
+.cw input{width:31px;height:31px;border:0;border-radius:0;text-align:center;text-transform:uppercase;padding:0}
+.cw input.ok{background:#dcfce7}.cw input.bad{background:#fee2e2}
+.cw sup{position:absolute;left:2px;top:7px;font-size:9px;z-index:1;pointer-events:none;color:#101828}
+table.list{width:100%;border-collapse:collapse;background:var(--card)}
+.list td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.say{padding:2px 8px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="home">📘 Test Your Vocabulary 4</h1><p>Trình độ trên trung cấp · 60 bài · tự chấm điểm</p></div></header>
+<main id="app"></main>
+
+<script>
+/* Khóa = số bài. W: từ|nghĩa|câu|hình ; PR: A|B|nghĩa|ghi chú ; MC: câu|đúng|sai|sai|giải thích */
+const W=(d,tip)=>({type:"words",d,tip}),PR=(d,tip)=>({type:"pairs",d,tip}),MC=(d,tip)=>({type:"mc",d,tip});
+const N={
+1:W(`barrel|thùng tròn lớn (đựng rượu, bia)|The wine is stored in a wooden ___ for two years.|🛢️
+can|lon (đồ uống, thực phẩm)|He opened a ___ of lemonade and drank it cold.|🥫
+CD case|hộp đựng đĩa CD|The disc is scratched because I never put it back in its ___.
+carrier bag|túi xách đựng đồ khi mua hàng|The shop assistant put my groceries in a plastic ___.|🛍️
+dustbin|thùng rác lớn (để ngoài nhà)|The lorry comes on Monday to empty the ___ outside our gate.
+filing cabinet|tủ đựng hồ sơ|All the old contracts are kept in the bottom drawer of the ___.|🗄️
+ice box|thùng đá giữ lạnh|We packed the drinks in an ___ so they stayed cold on the beach.
+mug|cốc to có quai|She wrapped her hands around a big ___ of hot cocoa.
+rucksack|ba lô|The hiker carried a tent and food in his ___.|🎒
+shoulder bag|túi đeo vai|Her ___ has a long strap, so her hands stay free.
+sponge bag|túi đựng đồ vệ sinh cá nhân|I forgot my ___, so I had no toothbrush at the hotel.
+wastepaper basket|sọt rác giấy (trong phòng)|He crumpled up the letter and threw it into the ___ under his desk.`,"Nhiều danh từ ghép đọc nhấn âm ở từ đầu: DUSTbin, CARRier bag, SPONGE bag."),
+2:W(`Excuse me|xin lỗi (khi muốn hỏi, làm phiền)|___, could you tell me where the station is?
+Do you mind if|bạn có phiền nếu|___ I open the window? It's very hot in here.
+Could I borrow|cho tôi mượn ... được không|___ your pen for a moment? Mine has run out.
+I wish I hadn't|giá mà tôi đã không|___ eaten so much; now I feel sick.
+I'm sorry I'm late|xin lỗi vì tôi đến muộn|___. The traffic was terrible this morning.
+May I come in|tôi vào được không|She knocked on the office door and asked, "___?"
+Pass the salt|đưa giúp lọ muối|___, please. This soup needs a bit more flavour.
+Thanks for the lift|cảm ơn vì đã cho đi nhờ xe|___. I would have missed my train without you.
+give me a hand|giúp tôi một tay|This box is really heavy. Can you ___ with it?
+A pleasure|rất hân hạnh (đáp lại lời cảm ơn)|"Thank you for all your help." - "___."
+That's life|đời là thế|We lost in the last minute. Oh well, ___!
+Here you are|của bạn đây (khi đưa đồ)|"Can I see your ticket?" - "Certainly. ___."
+it's free|chỗ này còn trống|"Is this chair taken?" - "No, ___. Do sit down."
+pleased to hear it|rất vui khi nghe vậy|"I passed my driving test!" - "Well done, I'm so ___."
+You are joking|bạn đùa đấy à|"The tickets cost five hundred dollars." - "___! That's crazy."`,"Khi đáp câu \"Do you mind if...?\", nói \"No, please do\" nghĩa là đồng ý."),
+3:W(`article|bài báo|I read an interesting ___ about space travel in today's paper.
+journalist|nhà báo|The ___ interviewed the minister and wrote up the story.
+circulation|số lượng phát hành|The magazine has a ___ of 50,000 copies a week.
+editor|tổng biên tập|The ___ decides which stories go into the newspaper.
+newsagent|người bán báo, sạp báo|I buy my morning paper from the ___ on the corner.
+cover|trang bìa|The singer's photo is on the front ___ of the magazine.
+caption|chú thích ảnh|The ___ below the picture tells you who the people are.
+headline|tiêu đề báo|The ___ was printed in huge black letters across the front page.
+tabloid|báo lá cải, báo khổ nhỏ|That ___ is full of celebrity gossip and large photos.
+section|chuyên mục (phần của tờ báo)|Dad pulls out the whole sports ___ of the paper and reads those pages first.
+cartoon|tranh biếm họa|The political ___ showed the president with an enormous nose.
+column|cột báo, chuyên mục thường kỳ|He has had his own ___ in the paper every Friday for ten years.
+editorial|bài xã luận|The ___ gives the newspaper's own opinion on the election.
+reviewer|người viết bài phê bình|The film ___ gave the movie only one star.
+advertising|quảng cáo|Newspapers earn a lot of their money from ___.
+crosswords|trò ô chữ|My grandma does the ___ to keep her mind sharp.
+management|ban quản lý, ban lãnh đạo|The staff are unhappy with the new ___, which has cut their lunch break.`,"Báo khổ nhỏ gọi là tabloid; báo khổ lớn, nghiêm túc gọi là broadsheet."),
+4:W(`axe|cái rìu|He chopped the firewood with an ___.|🪓
+bucket|cái xô|She filled the ___ with water to wash the car.|🪣
+tape measure|thước dây|Use a ___ to check how wide the window is.
+drill|máy khoan|I need a ___ to make a hole in this wall.
+fork|cái chĩa (làm vườn)|He loosened the hard soil with a garden ___.
+pair of pliers|cái kìm|She pulled the bent nail out with a ___.
+saw|cái cưa|Cut the plank in half with a ___.|🪚
+screwdriver|tua vít|Tighten that loose screw with a ___.|🪛
+spade|cái xẻng (làm vườn)|He dug a deep hole for the tree with a ___.
+spirit level|thước thủy (ni-vô)|Check with a ___ that the shelf is perfectly horizontal.
+spray can|bình xịt sơn|Someone painted graffiti on the wall with a ___.
+chain saw|cưa máy xích|The forestry worker cut down the huge tree with a ___.`,"Kìm, kéo thường dùng số nhiều: these pliers are..., nhưng a pair of pliers is..."),
+5:PR(`happy|happiness|hạnh phúc, vui|danh từ: sự hạnh phúc
+suit|suitable|hợp, phù hợp|tính từ: thích hợp
+invent|invention|phát minh|danh từ: sự phát minh
+possible|impossible|có thể|phủ định: không thể
+harm|harmful|làm hại|tính từ: có hại
+success|successful|sự thành công|tính từ: thành công
+perform|performance|biểu diễn|danh từ: phần trình diễn
+doubt|doubtful|nghi ngờ|tính từ: hoài nghi
+terror|terrified|nỗi kinh hoàng|tính từ: khiếp sợ
+sense|sensitive|giác quan|tính từ: nhạy cảm
+wake|awake|đánh thức|tính từ: thức, không ngủ
+attract|attractive|thu hút|tính từ: hấp dẫn
+sympathy|sympathetic|sự thông cảm|tính từ: biết thông cảm`,"Hậu tố -ness, -tion, -ance tạo danh từ; -ful, -able, -ive tạo tính từ."),
+6:W(`indecisive|thiếu quyết đoán|He is so ___ that choosing a sandwich takes him ten minutes.
+absent-minded|đãng trí|My ___ uncle often puts his keys in the fridge.
+bossy|hống hách, thích sai bảo|My ___ sister is always telling me what to do.
+generous|hào phóng|It was very ___ of you to pay for everyone's meal.
+impulsive|bốc đồng|She is so ___ that she bought a car without thinking about it.
+laid-back|thoải mái, điềm tĩnh|Our teacher is very ___ and never gets stressed about anything.
+punctual|đúng giờ|Please be ___; the meeting starts at nine sharp.
+reliable|đáng tin cậy|We need a ___ babysitter who never lets us down.
+shy|nhút nhát|The little boy was too ___ to say hello to the guests.
+witty|dí dỏm|Her ___ remarks had the whole table laughing.`,"What are they like? hỏi về tính cách, còn What do they look like? hỏi về ngoại hình."),
+7:W(`basement|tầng hầm|The washing machine is down in the ___, below street level.
+bricks|gạch|The wall was built of red ___.|🧱
+conservatory|nhà kính liền nhà (phòng kính)|We have breakfast in the glass ___ at the side of the house.
+drainpipe|ống thoát nước mưa|Rainwater runs from the roof down the ___.
+drive|lối xe chạy vào nhà|He parked the car in the ___ in front of the garage.
+intercom|máy liên lạc nội bộ ở cửa|Press the button and speak into the ___, and I'll let you in.
+porch|mái hiên trước cửa|We stood in the ___ out of the rain while looking for the key.
+shed|nhà kho nhỏ ngoài vườn|The lawnmower is kept in the garden ___.
+shutter|cửa chớp|She closed the wooden ___ to keep the sun out of the bedroom.
+window sill|bậu cửa sổ|The cat likes to sit on the ___ and watch the birds.`,"Drive (danh từ) là lối xe riêng dẫn vào nhà; Anh-Mỹ gọi là driveway."),
+8:W(`optimistic|lạc quan|She is ___ and always believes things will turn out well.
+regretted|hối tiếc|He ___ selling his old guitar and wished he still had it.
+stamina|sức bền|Marathon runners need a lot of ___.
+insomnia|chứng mất ngủ|Because of her ___, she often lies awake until dawn.
+biography|tiểu sử|I'm reading a ___ of a famous scientist.
+apologized|xin lỗi|The waiter ___ for spilling soup on my jacket.
+surgeon|bác sĩ phẫu thuật|The ___ operated on his knee for three hours.
+shelter|chỗ trú ẩn|When the hail started, we took ___ in a cave.
+nephew|cháu trai (con của anh chị em)|My ___ is my sister's little boy.
+exhausted|kiệt sức|After working a double shift, I was completely ___.
+atmosphere|bầu khí quyển|The rocket left the Earth's ___ after a few minutes.
+hitchhiking|đi nhờ xe dọc đường|We saved money by ___ across the country instead of buying tickets.
+emergency|tình huống khẩn cấp|In an ___, call this number immediately.
+outskirts|vùng ngoại ô|The airport is on the ___ of the city, far from the centre.
+souvenirs|quà lưu niệm|Tourists bought postcards and other ___ from the stall.`,"Một từ chính xác thường thay được cả cụm dài; hãy học từ kèm định nghĩa tiếng Anh."),
+9:MC(`The lake we saw in the desert was only a ___; nothing was really there.|mirage|ghost|mirror|mirage là ảo ảnh do không khí nóng
+He hit his head and was ___ for several minutes.|unconscious|ignorant|stopped|unconscious = bất tỉnh
+It's raining hard, so the match has been ___ until next week.|postponed|cancelled|put away|postpone = hoãn sang lúc khác; cancel = hủy hẳn
+A neutral expert was asked to ___ in the quarrel between the union and the company.|arbitrate|settle|compromise|arbitrate in a dispute = đứng ra phân xử
+The soldiers ___ past the palace in perfect step.|marched|strolled|wandered|march = diễu hành đều bước
+The idea that a fish could drive a bus is completely ___.|absurd|risky|dishonest|absurd = vô lý, nực cười
+Thick fog ___ our flight by two hours.|delayed|cancelled|hindered|delay = làm trễ
+The weather ___ says it will be sunny tomorrow.|forecast|programme|information|weather forecast = dự báo thời tiết
+He gave me the ___ of being very honest.|impression|thought|picture|give the impression of = tạo ấn tượng là
+Divers found the ___ of an old ship on the sea bed.|wreck|corpse|crash|wreck = xác tàu đắm
+Trying to open the safe without the code was ___; after an hour it was still locked.|futile|dishonest|unconscious|futile = vô ích
+Don't wake the baby; she's fast ___.|asleep|unconscious|ignorant|fast asleep = ngủ say
+The magician showed us a clever card ___.|trick|mirage|impression|card trick = trò ảo thuật bài`,"Đọc cả câu rồi mới chọn: các đáp án thường gần nghĩa nhưng khác cách kết hợp từ."),
+10:W(`subjects|môn học|Maths and science are my best ___ at school.
+staff|toàn thể giáo viên, nhân viên|The school has a ___ of forty teachers and ten other workers.
+compulsory|bắt buộc|Wearing a uniform is ___, so you have no choice.
+single-sex|chỉ dành cho một giới|She goes to a ___ school where there are no boys at all.
+terms|học kỳ|Our school year has two ___, each followed by a long break.
+head teacher|hiệu trưởng|The ___ runs the whole school and meets parents.
+curriculum|chương trình giảng dạy (toàn trường)|Coding has been added to the national school ___.
+syllabus|đề cương môn học|The chemistry ___ lists every topic we need for the exam.
+timetable|thời khóa biểu|Check the ___ to see what time the art lesson starts.
+boarding|nội trú|At a ___ school, children sleep there during the week.
+university|đại học|He wants to study law at ___ when he is eighteen.
+secondary school|trường trung học|At eleven, she moved up from her junior class to ___.
+primary school|trường tiểu học|My six-year-old brother is learning to read at ___.
+nursery school|trường mầm non|The three-year-olds play and sing at ___.`,"Curriculum là toàn bộ chương trình của trường; syllabus là nội dung của một môn."),
+11:W(`jingle|tiếng leng keng|I heard the ___ of coins in his pocket.
+crack|tiếng đét, tiếng vút roi|The cowboy's whip gave a sharp ___.
+crash|tiếng loảng xoảng, đổ vỡ|The stone went through the window with a loud ___.
+pop|tiếng bốp (mở nút chai)|The cork came out of the bottle with a ___.|🍾
+fizz|tiếng xì xì (sủi bọt)|I love the ___ of cola when it is poured into a glass.
+bang|tiếng sầm (đóng cửa mạnh)|The wind blew the door shut with a ___.
+whirr|tiếng vù vù (máy quay)|We could hear the soft ___ of the electric fan.
+buzz|tiếng vo ve|The ___ of a bee near my ear made me jump.|🐝
+tick|tiếng tích tắc|In the silent room, every ___ of the clock sounded loud.|🕰️
+snap|tiếng răng rắc (gãy)|The dry twig broke with a ___ under my foot.`,"Từ tượng thanh tiếng Anh thường vừa là danh từ vừa là động từ: the clock ticks."),
+12:MC(`After sharing a flat for a year, they became the best ___ friends.|of|for|at|the best of friends = bạn rất thân
+___ the end of the day, it is your own decision.|At|On|For|at the end of the day = xét cho cùng
+___ all I know, she may have moved to Canada.|For|Of|At|for all I know = biết đâu, tôi không rõ
+The shop got its licence yesterday, so now we're ___ business.|in|at|of|in business = bắt đầu hoạt động được
+Let's keep ___ touch after the course ends.|in|on|at|keep in touch = giữ liên lạc
+He is a man ___ few words.|of|in|at|a person of ... = người có đặc điểm ...
+I felt ___ place in jeans at such a formal dinner.|out of|in|on|out of place = lạc lõng
+This party is boring. I'm ___ here.|out of|on|for|I'm out of here = tôi đi đây
+The two rivals are always ___ each other's throats.|at|on|in|at each other's throats = cãi nhau gay gắt
+She gave an interesting talk ___ the history of coffee.|on|at|out of|a talk/book on = về chủ đề
+This map is ___ date; the new road isn't shown.|out of|off|in|out of date = lỗi thời
+You cook very well ___ a beginner.|for|of|at|for a beginner = so với người mới
+You must collect your passport ___ person.|in|on|at|in person = đích thân
+Without a car, we were ___ a disadvantage.|at|in|on|at a disadvantage = ở thế bất lợi`,"Học giới từ theo cả cụm: in touch, out of date, at a disadvantage."),
+13:W(`turn up|đến, xuất hiện|He said he'd come at eight, but he didn't ___ until ten.
+look into|điều tra, xem xét|The police promised to ___ the matter.
+go off|phát nổ, reo|The bomb could ___ at any moment, so keep back.
+go for|chớp lấy, thử làm|It's a great job offer, so ___ it!
+check out|xem thử, dùng thử|You should ___ the new café; the coffee is excellent.
+run out of|hết, cạn|If we don't buy more today, we'll ___ milk.
+go along with|đồng ý theo|I'm happy to ___ your suggestion if everyone agrees.
+call off|hủy bỏ|They had to ___ the wedding at the last minute.
+go in for|tham gia (cuộc thi)|Are you going to ___ the singing contest this year?
+come up with|nghĩ ra|Can you ___ a better name for our team?
+take after|giống (cha mẹ)|Girls don't always ___ their mothers.
+get over|vượt qua, bình phục|It took her weeks to ___ the flu.
+hold up|làm trễ, cản trở|An accident on the motorway could ___ traffic for hours.
+get away with|làm sai mà không bị phạt|You can't ___ cheating; someone will notice.
+chill out|thư giãn|After the exams I just want to ___ with some music.`,"Phrasal verb nên học như một thành ngữ: take after không liên quan đến \"lấy sau\"."),
+14:PR(`perfect|perfection|hoàn hảo|danh từ
+active|activity|năng động|danh từ: hoạt động
+count|countless|đếm|tính từ: vô số
+star|starry|ngôi sao|tính từ: đầy sao
+power|powerless|quyền lực, sức mạnh|tính từ: bất lực
+fortune|unfortunately|vận may|trạng từ: không may là
+attract|attraction|thu hút|danh từ: sức hút
+response|responsibility|sự phản hồi|danh từ: trách nhiệm
+slip|slippery|trượt|tính từ: trơn trượt
+behave|behaviour|cư xử|danh từ: hành vi
+equal|equality|bình đẳng, ngang nhau|danh từ: sự bình đẳng
+qualify|qualifications|đủ tiêu chuẩn|danh từ: bằng cấp
+appear|disappearance|xuất hiện|danh từ: sự biến mất`,"Tiền tố un-, dis- đổi nghĩa; hậu tố -less nghĩa là không có: powerless."),
+15:W(`aerial|ăng-ten|The picture is poor because the ___ on the roof is bent.
+DVD|đĩa DVD|The film is now out on ___, with extra scenes on the disc.|📀
+remote control|điều khiển từ xa|Where's the ___? I want to change the channel without getting up.
+satellite dish|chảo vệ tinh|They fixed a ___ to the wall to get foreign channels.|📡
+screen|màn hình|Don't sit so close to the ___; it's bad for your eyes.
+set|chiếc máy thu hình|Our old television ___ finally stopped working.
+video cassette|băng video|He rewound the ___ to watch the goal again.|📼
+video recorder|đầu ghi video|Set the ___ so we can tape the match while we're out.
+chat show|chương trình trò chuyện|The actress talked about her new book on a ___.
+comedy|phim hài, chương trình hài|That ___ is so funny that I laughed all evening.
+documentary|phim tài liệu|We watched a ___ about the lives of penguins.
+film|phim|There's a two-hour ___ on after dinner, starring my favourite actress.|🎬
+interview|cuộc phỏng vấn|In a live ___, the reporter asked the mayor some hard questions.
+news|bản tin thời sự|I watch the ___ at nine to find out what happened today.
+quiz|chương trình đố vui|Contestants win money on the ___ if they answer correctly.
+soap|phim truyền hình dài tập|My aunt never misses an episode of her favourite ___.
+actor|diễn viên|The ___ learned all his lines in one night.
+camera operator|người quay phim|The ___ moved closer to film the singer's face.
+critic|nhà phê bình|A television ___ wrote that the series was dull.
+director|đạo diễn|The ___ told the cast how to play the scene.
+presenter|người dẫn chương trình|The ___ welcomed viewers and introduced the first guest.
+producer|nhà sản xuất|The ___ found the money and organised the whole series.
+sound engineer|kỹ sư âm thanh|The ___ adjusted the microphones before recording.
+viewer|người xem truyền hình|A ___ phoned the station to complain about the programme.
+cattle|gia súc (trâu bò)|The farmer drove his ___ into the field to eat grass.|🐄
+cement|xi măng|The builder mixed ___ with sand and water.
+district|quận, khu vực|We live in a quiet ___ in the north of the city.
+edge|mép, rìa|Don't put your glass so close to the ___ of the table.
+graduate|người tốt nghiệp đại học|As a recent ___, she is looking for her first full-time job.|🧑‍🎓
+mist|sương mù nhẹ|A thin ___ hung over the lake early in the morning.
+shelter|chỗ trú ẩn|The hikers found ___ from the rain under a big rock.
+skyscraper|tòa nhà chọc trời|His office is on the sixtieth floor of a ___.`,"Người Anh còn gọi TV là telly hoặc the box. Từ không liên quan đến TV trong bài: cattle, cement, district, edge, graduate, mist, shelter, skyscraper."),
+16:W(`elbow|khuỷu tay|He leaned on the table with one ___.
+heel|gót chân|My new shoes are rubbing the back of my ___.
+hip|hông|She stood with one hand on her ___.
+waist|eo|These trousers are too tight around the ___, so I can't do up the button.
+chest|ngực|The doctor listened to his ___ to check his breathing.
+forehead|trán|She felt the child's ___ to see if he had a fever.
+eyebrow|lông mày|He raised one ___ in surprise.|🤨
+freckles|tàn nhang|In summer, little brown ___ appear across her nose.
+spots|mụn|Many teenagers get red ___ on their chins.
+muscle|cơ bắp|I pulled a ___ in my leg while running.|💪
+brain|não|The ___ controls everything we think and do.|🧠
+jaw|hàm|The boxer was hit hard and broke his ___.
+gums|nướu, lợi|My ___ bleed when I brush my teeth too hard.
+blood|máu|The nurse took a sample of my ___.|🩸`,"Freckles là tàn nhang tự nhiên; spots là mụn."),
+17:W(`instrument|nhạc cụ, dụng cụ|The violin is a difficult ___ to learn.|🎻
+include|bao gồm|Does the price ___ breakfast?
+income|thu nhập|Her monthly ___ went up after the promotion.
+injure|làm bị thương|Be careful with that knife or you'll ___ yourself.
+industry|ngành công nghiệp|The car ___ employs thousands of people here.
+infectious|lây nhiễm|Chickenpox is highly ___, so stay at home.
+inform|thông báo|Please ___ us if you change your address.
+invent|phát minh|Who was the first to ___ the telephone?
+initial|ban đầu|My ___ reaction was surprise, but later I agreed.
+innocent|vô tội|The jury decided that the man was ___.
+inspect|kiểm tra kỹ|Officials came to ___ the kitchen for cleanliness.
+instruct|hướng dẫn, chỉ dạy|A trainer will ___ new staff in how to use the machines.
+insult|xúc phạm|I didn't mean to ___ you; I'm sorry if it sounded rude.
+increase|tăng lên|The shop plans to ___ its prices next month.
+intend|dự định|What do you ___ to do after graduation?
+interrupt|ngắt lời|It's rude to ___ someone while they are speaking.
+individual|cá nhân|Each ___ in the group has different needs.
+interview|cuộc phỏng vấn|I have a job ___ on Monday morning.`,"In- đầu từ không phải lúc nào cũng mang nghĩa phủ định: include, income, inform."),
+18:PR(`trunk|a tree|thân cây
+hand|a clock|kim đồng hồ
+steering wheel|a car|vô lăng
+trigger|a gun|cò súng
+core|an apple|lõi quả
+yolk|an egg|lòng đỏ trứng
+index|a book|bảng tra cứu cuối sách
+lens|a camera|ống kính
+leg|a chair|chân ghế
+petal|a flower|cánh hoa
+heel|a shoe|gót giày
+tooth|a comb|răng lược
+mouth|a river|cửa sông
+stern|a boat|đuôi thuyền
+foreground|a picture|tiền cảnh`,"Nhiều từ chỉ bộ phận cơ thể được dùng cho đồ vật: the neck of a bottle."),
+19:W(`monitor|màn hình máy tính|The computer ___ is too bright for my eyes.|🖥️
+mouse|chuột máy tính|Move the ___ and click on the icon.|🖱️
+hard disk|ổ đĩa cứng|All your files are saved on the ___ inside the computer.
+floppy disk|đĩa mềm|In the 1990s people copied files onto a small removable ___.
+CDs|các đĩa CD|The software came on two shiny ___.|💿
+keyboard|bàn phím|I spilled coffee on the ___ and now some keys stick.|⌨️
+crash|bị treo, sập (máy)|Save your work often in case the computer should ___.
+processing|xử lý (trong "xử lý văn bản")|I use a word ___ program to write letters.
+scanner|máy quét|Put the photo in the ___ to make a digital copy.
+internet|mạng internet|You can find almost any information on the ___.|🌐
+e-mail|thư điện tử|I'll send you an ___ with the details tonight.|📧
+website|trang web|Our club has its own ___ where you can see the photos.
+surf|lướt (mạng)|I often ___ the web for hours in the evening.
+modem|bộ điều giải (modem)|The ___ connects your computer to the telephone line.
+a virus|vi-rút máy tính|Don't open strange attachments or you may get ___ on your computer.`,"Surf the internet = lướt mạng; a computer crashes = máy bị treo, sập."),
+20:W(`heartless|nhẫn tâm|It was ___ of him to leave the dog out in the snow.
+stick my neck out|liều nói, liều làm|I'll ___ and say that our team will win the league.
+brainwave|ý hay chợt nảy ra|I had a ___: why not hold the party in the garden?
+see eye to eye|đồng quan điểm|My father and I don't always ___ about money.
+pain in the neck|kẻ/điều gây khó chịu|Filling in all these forms is a real ___.
+out of your mind|mất trí, điên rồi|You must be ___ to swim in that freezing river.
+eyesore|thứ chướng mắt|That rusty old factory is an ___ in such a pretty valley.
+put your finger on it|chỉ ra đúng vấn đề|Something is odd about him. Can you ___?
+cheeky|hỗn, láu lỉnh|The ___ boy stuck his tongue out at the teacher.
+nosy|tò mò, thích chõ mũi|Our ___ neighbour is always peeping through the curtains.
+hair-raising|rợn tóc gáy|It was a ___ drive along the narrow cliff road.
+put my foot in it|lỡ lời|I ___ again by asking about his ex-wife.`,"Thành ngữ phải đúng từng chữ: brainwave khác brainstorm."),
+21:W(`ant|con kiến|An ___ can carry things much heavier than itself.|🐜
+bee|con ong|The ___ collects nectar to make honey.|🐝
+beetle|bọ cánh cứng|A shiny black ___ with a hard shell crawled across the path.|🪲
+butterfly|con bướm|A colourful ___ landed on the flower.|🦋
+caterpillar|sâu bướm|The hungry ___ will later turn into a butterfly.|🐛
+cricket|con dế|At night we could hear a ___ chirping in the grass.|🦗
+dragonfly|chuồn chuồn|A ___ with long thin wings hovered over the pond.
+fly|con ruồi|A ___ kept landing on my food.|🪰
+ladybird|bọ rùa|The ___ is red with black spots.|🐞
+mosquito|con muỗi|A ___ bit me while I was sleeping.|🦟
+moth|bướm đêm|A ___ flew around the lamp all evening.
+wasp|ong bắp cày|The ___ has yellow and black stripes and can sting again and again.`,"Anh-Anh: ladybird; Anh-Mỹ: ladybug."),
+22:W(`clear up|(trời) quang đãng trở lại|If the sky doesn't ___, we'll stay indoors.
+look up to|ngưỡng mộ|Many pupils ___ their coach as a role model.
+look back on|nhớ lại, hồi tưởng|Years later, you'll ___ these days and smile.
+butt in|xen ngang|Please don't ___ while I'm talking to your mother.
+cut down on|cắt giảm|The doctor told him to ___ salt.
+get through to|liên lạc được qua điện thoại|I tried ringing the bank, but I couldn't ___ anyone.
+come across|tình cờ thấy|You may ___ old photos when you tidy the attic.
+break down|hỏng, chết máy|I'm afraid the old car will ___ on the way.
+rip off|chặt chém, lừa giá|Some stalls ___ tourists by charging double.
+put down|hạ thấp, làm bẽ mặt|It's cruel to ___ your friends in front of others.`,"Phrasal verb ba phần (look up to, cut down on) không tách tân ngữ vào giữa."),
+23:MC(`Metals: the English for "sắt" is ___.|iron|aluminium|copper|iron = sắt; aluminium = nhôm; copper = đồng
+Metals: the English for "nhôm" is ___.|aluminium|copper|zinc|aluminium = nhôm; copper = đồng; zinc = kẽm
+Metals: the English for "đồng" is ___.|copper|zinc|iron|copper = đồng; zinc = kẽm; iron = sắt
+Metals: the English for "kẽm" is ___.|zinc|iron|aluminium|zinc = kẽm; iron = sắt; aluminium = nhôm
+Fruit: the English for "quả đào" is ___.|peach|pear|strawberry|peach = quả đào; pear = quả lê; strawberry = quả dâu tây
+Fruit: the English for "quả lê" is ___.|pear|strawberry|mango|pear = quả lê; strawberry = quả dâu tây; mango = quả xoài
+Fruit: the English for "quả dâu tây" is ___.|strawberry|mango|peach|strawberry = quả dâu tây; mango = quả xoài; peach = quả đào
+Fruit: the English for "quả xoài" is ___.|mango|peach|pear|mango = quả xoài; peach = quả đào; pear = quả lê
+Continents: the English for "châu Úc" is ___.|Australia|Africa|Europe|Australia = châu Úc; Africa = châu Phi; Europe = châu Âu
+Continents: the English for "châu Phi" is ___.|Africa|Europe|Asia|Africa = châu Phi; Europe = châu Âu; Asia = châu Á
+Continents: the English for "châu Âu" is ___.|Europe|Asia|Australia|Europe = châu Âu; Asia = châu Á; Australia = châu Úc
+Continents: the English for "châu Á" is ___.|Asia|Australia|Africa|Asia = châu Á; Australia = châu Úc; Africa = châu Phi
+Rooms and parts of a house: the English for "hầm chứa" is ___.|cellar|attic|hall|cellar = hầm chứa; attic = gác mái; hall = sảnh vào nhà
+Rooms and parts of a house: the English for "gác mái" is ___.|attic|hall|toilet|attic = gác mái; hall = sảnh vào nhà; toilet = nhà vệ sinh
+Rooms and parts of a house: the English for "sảnh vào nhà" is ___.|hall|toilet|cellar|hall = sảnh vào nhà; toilet = nhà vệ sinh; cellar = hầm chứa
+Rooms and parts of a house: the English for "nhà vệ sinh" is ___.|toilet|cellar|attic|toilet = nhà vệ sinh; cellar = hầm chứa; attic = gác mái
+Furniture: the English for "bàn làm việc" is ___.|desk|stool|chest of drawers|desk = bàn làm việc; stool = ghế đẩu; chest of drawers = tủ ngăn kéo
+Furniture: the English for "ghế đẩu" is ___.|stool|chest of drawers|sofa|stool = ghế đẩu; chest of drawers = tủ ngăn kéo; sofa = ghế sô-pha
+Furniture: the English for "tủ ngăn kéo" is ___.|chest of drawers|sofa|desk|chest of drawers = tủ ngăn kéo; sofa = ghế sô-pha; desk = bàn làm việc
+Furniture: the English for "ghế sô-pha" is ___.|sofa|desk|stool|sofa = ghế sô-pha; desk = bàn làm việc; stool = ghế đẩu
+Luggage: the English for "túi thể thao" is ___.|sports bag|suitcase|briefcase|sports bag = túi thể thao; suitcase = va-li; briefcase = cặp tài liệu
+Luggage: the English for "va-li" is ___.|suitcase|briefcase|rucksack|suitcase = va-li; briefcase = cặp tài liệu; rucksack = ba lô
+Luggage: the English for "cặp tài liệu" is ___.|briefcase|rucksack|sports bag|briefcase = cặp tài liệu; rucksack = ba lô; sports bag = túi thể thao
+Luggage: the English for "ba lô" is ___.|rucksack|sports bag|suitcase|rucksack = ba lô; sports bag = túi thể thao; suitcase = va-li
+Oceans: the English for "Đại Tây Dương" is ___.|Atlantic|Pacific|Arctic|Atlantic = Đại Tây Dương; Pacific = Thái Bình Dương; Arctic = Bắc Băng Dương
+Oceans: the English for "Thái Bình Dương" is ___.|Pacific|Arctic|Indian|Pacific = Thái Bình Dương; Arctic = Bắc Băng Dương; Indian = Ấn Độ Dương
+Oceans: the English for "Bắc Băng Dương" is ___.|Arctic|Indian|Atlantic|Arctic = Bắc Băng Dương; Indian = Ấn Độ Dương; Atlantic = Đại Tây Dương
+Oceans: the English for "Ấn Độ Dương" is ___.|Indian|Atlantic|Pacific|Indian = Ấn Độ Dương; Atlantic = Đại Tây Dương; Pacific = Thái Bình Dương
+Ships: the English for "tàu chở dầu" is ___.|oil tanker|trawler|cruise ship|oil tanker = tàu chở dầu; trawler = tàu đánh cá bằng lưới kéo; cruise ship = tàu du lịch
+Ships: the English for "tàu đánh cá bằng lưới kéo" is ___.|trawler|cruise ship|ferry|trawler = tàu đánh cá bằng lưới kéo; cruise ship = tàu du lịch; ferry = phà
+Ships: the English for "tàu du lịch" is ___.|cruise ship|ferry|oil tanker|cruise ship = tàu du lịch; ferry = phà; oil tanker = tàu chở dầu
+Ships: the English for "phà" is ___.|ferry|oil tanker|trawler|ferry = phà; oil tanker = tàu chở dầu; trawler = tàu đánh cá bằng lưới kéo
+Colours: the English for "màu xanh ngọc" is ___.|turquoise|violet|magenta|turquoise = màu xanh ngọc; violet = màu tím; magenta = màu đỏ tía
+Colours: the English for "màu tím" is ___.|violet|magenta|orange|violet = màu tím; magenta = màu đỏ tía; orange = màu cam
+Colours: the English for "màu đỏ tía" is ___.|magenta|orange|turquoise|magenta = màu đỏ tía; orange = màu cam; turquoise = màu xanh ngọc
+Colours: the English for "màu cam" is ___.|orange|turquoise|violet|orange = màu cam; turquoise = màu xanh ngọc; violet = màu tím
+Aircraft: the English for "máy bay siêu nhẹ" is ___.|microlite|jumbo jet|helicopter|microlite = máy bay siêu nhẹ; jumbo jet = máy bay phản lực cỡ lớn; helicopter = trực thăng
+Aircraft: the English for "máy bay phản lực cỡ lớn" is ___.|jumbo jet|helicopter|balloon|jumbo jet = máy bay phản lực cỡ lớn; helicopter = trực thăng; balloon = khinh khí cầu
+Aircraft: the English for "trực thăng" is ___.|helicopter|balloon|microlite|helicopter = trực thăng; balloon = khinh khí cầu; microlite = máy bay siêu nhẹ
+Aircraft: the English for "khinh khí cầu" is ___.|balloon|microlite|jumbo jet|balloon = khinh khí cầu; microlite = máy bay siêu nhẹ; jumbo jet = máy bay phản lực cỡ lớn
+Drugs: the English for "thuốc kháng sinh pê-ni-xi-lin" is ___.|penicillin|paracetamol|aspirin|penicillin = thuốc kháng sinh pê-ni-xi-lin; paracetamol = thuốc hạ sốt pa-ra-xê-ta-môn; aspirin = thuốc át-pi-rin
+Drugs: the English for "thuốc hạ sốt pa-ra-xê-ta-môn" is ___.|paracetamol|aspirin|morphine|paracetamol = thuốc hạ sốt pa-ra-xê-ta-môn; aspirin = thuốc át-pi-rin; morphine = thuốc giảm đau mạnh moóc-phin
+Drugs: the English for "thuốc át-pi-rin" is ___.|aspirin|morphine|penicillin|aspirin = thuốc át-pi-rin; morphine = thuốc giảm đau mạnh moóc-phin; penicillin = thuốc kháng sinh pê-ni-xi-lin
+Drugs: the English for "thuốc giảm đau mạnh moóc-phin" is ___.|morphine|penicillin|paracetamol|morphine = thuốc giảm đau mạnh moóc-phin; penicillin = thuốc kháng sinh pê-ni-xi-lin; paracetamol = thuốc hạ sốt pa-ra-xê-ta-môn
+Reptiles: the English for "con rắn" is ___.|snake|lizard|dinosaur|snake = con rắn; lizard = thằn lằn; dinosaur = khủng long
+Reptiles: the English for "thằn lằn" is ___.|lizard|dinosaur|tortoise|lizard = thằn lằn; dinosaur = khủng long; tortoise = rùa cạn
+Reptiles: the English for "khủng long" is ___.|dinosaur|tortoise|snake|dinosaur = khủng long; tortoise = rùa cạn; snake = con rắn
+Reptiles: the English for "rùa cạn" is ___.|tortoise|snake|lizard|tortoise = rùa cạn; snake = con rắn; lizard = thằn lằn
+Fish: the English for "cá hồi biển" is ___.|salmon|trout|tuna|salmon = cá hồi biển; trout = cá hồi vân (nước ngọt); tuna = cá ngừ
+Fish: the English for "cá hồi vân (nước ngọt)" is ___.|trout|tuna|shark|trout = cá hồi vân (nước ngọt); tuna = cá ngừ; shark = cá mập
+Fish: the English for "cá ngừ" is ___.|tuna|shark|salmon|tuna = cá ngừ; shark = cá mập; salmon = cá hồi biển
+Fish: the English for "cá mập" is ___.|shark|salmon|trout|shark = cá mập; salmon = cá hồi biển; trout = cá hồi vân (nước ngọt)
+Fractions: the English for "một phần hai" is ___.|half|third|sixteenth|half = một phần hai; third = một phần ba; sixteenth = một phần mười sáu
+Fractions: the English for "một phần ba" is ___.|third|sixteenth|quarter|third = một phần ba; sixteenth = một phần mười sáu; quarter = một phần tư
+Fractions: the English for "một phần mười sáu" is ___.|sixteenth|quarter|half|sixteenth = một phần mười sáu; quarter = một phần tư; half = một phần hai
+Fractions: the English for "một phần tư" is ___.|quarter|half|third|quarter = một phần tư; half = một phần hai; third = một phần ba
+Vegetables: the English for "cần tây" is ___.|celery|carrot|courgette|celery = cần tây; carrot = cà rốt; courgette = bí ngòi
+Vegetables: the English for "cà rốt" is ___.|carrot|courgette|spinach|carrot = cà rốt; courgette = bí ngòi; spinach = rau chân vịt
+Vegetables: the English for "bí ngòi" is ___.|courgette|spinach|celery|courgette = bí ngòi; spinach = rau chân vịt; celery = cần tây
+Vegetables: the English for "rau chân vịt" is ___.|spinach|celery|carrot|spinach = rau chân vịt; celery = cần tây; carrot = cà rốt`,"Học từ theo nhóm: metals, fruit, continents, rooms, furniture, luggage, oceans, ships, colours, aircraft, drugs, reptiles, fish, fractions, vegetables. Furniture, luggage, aircraft không thêm -s."),
+24:W(`bar chart|biểu đồ cột|The ___ uses tall and short columns to compare sales.|📊
+cone|hình nón|A ___ has a round base and a pointed top.
+cylinder|hình trụ|A tin of soup has the shape of a ___.
+diameter|đường kính|The ___ of the circle goes right across it through the centre.
+equation|phương trình|Solve the ___ to find the value of x.
+graph|đồ thị|The line on the ___ shows how temperature changed.|📈
+hypotenuse|cạnh huyền|The ___ is the longest side of a right-angled triangle.
+radius|bán kính|The ___ is the distance from the centre to the edge of a circle.
+rhombus|hình thoi|A ___ has four equal sides but its angles need not be right angles.
+pie chart|biểu đồ tròn|The ___ is divided into slices showing each share.
+spiral|hình xoắn ốc|A snail's shell curls round in a ___.|🌀
+square root|căn bậc hai|The ___ of 81 is 9.`,"Đường kính = 2 x bán kính (diameter = twice the radius)."),
+25:MC(`Mozart and Beethoven wrote ___ music.|classical|classic|classy|classical = cổ điển (nhạc); classic = kinh điển, tiêu biểu
+A bicycle is a very ___ way to travel, as it costs almost nothing.|economical|economic|economy|economical = tiết kiệm; economic = thuộc kinh tế
+We waited for ages, and ___ the bus came.|eventually|possibly|currently|eventually = cuối cùng thì
+She is very ___ and never wastes a minute.|efficient|effective|affective|efficient = làm việc hiệu suất cao; effective = có tác dụng
+The signing of the peace treaty was a ___ moment for the nation.|historic|historical|history|historic = quan trọng, đi vào lịch sử
+I can't read this note because the writing is ___.|illegible|eligible|illegal|illegible = không đọc được; eligible = đủ tư cách
+What ___ does caffeine have on your sleep?|effect|affect|effort|effect là danh từ; affect thường là động từ
+Prisoners of war must be treated ___.|humanely|humanly|humanity|humanely = nhân đạo; humanly = trong khả năng con người
+My trip gave me the ___ to practise my French.|opportunity|possibility|occasion|opportunity to do = cơ hội làm gì
+Pollution is a very ___ issue that everyone is discussing at the moment.|topical|actual|typical|topical = đang được quan tâm; actual = có thật
+It took him months to ___ to the hot climate.|adapt|adopt|adept|adapt to = thích nghi; adopt = nhận nuôi, áp dụng
+The machine makes a ___ hum that never stops, day or night.|continuous|continual|continued|continuous = liên tục không ngắt; continual = lặp đi lặp lại`,"Hai từ gần giống nhau: hãy ghi nhớ mỗi từ bằng một ví dụ riêng."),
+26:PR(`real|reality|thật|danh từ: thực tế
+depend|independence|phụ thuộc|danh từ: nền độc lập
+able|ability|có khả năng|danh từ: khả năng
+fit|unfit|phù hợp|tính từ: không đủ tư cách
+person|personality|con người|danh từ: cá tính
+care|careless|sự cẩn thận|tính từ: bất cẩn
+child|childhood|đứa trẻ|danh từ: tuổi thơ
+use|disused|sử dụng|tính từ: bị bỏ hoang
+hypocrite|hypocrisy|kẻ đạo đức giả|danh từ: thói đạo đức giả
+nature|unnatural|thiên nhiên|tính từ: trái tự nhiên
+accommodate|accommodation|cung cấp chỗ ở|danh từ: chỗ ở
+compete|competitors|thi đấu|danh từ: người dự thi
+hesitate|hesitation|do dự|danh từ: sự do dự
+neighbour|neighbourhood|hàng xóm|danh từ: khu phố
+treat|treatment|chữa trị, đối xử|danh từ: sự điều trị
+tender|tenderness|dịu dàng|danh từ: sự dịu dàng`,"-hood, -ity, -ness, -ment là các đuôi danh từ thường gặp."),
+27:W(`mango|quả xoài|A ripe ___ has sweet orange flesh and one big flat stone.|🥭
+blackcurrants|quả lý chua đen|These tiny dark ___ grow in bunches and are often made into juice.
+cherries|quả anh đào|We picked shiny red ___ that hung in pairs on long stalks.|🍒
+strawberries|quả dâu tây|We had ___ and cream while watching the tennis.|🍓
+kiwi fruit|quả kiwi|A ___ is brown and hairy outside but green inside.|🥝
+melon|quả dưa|She cut the big juicy ___ in half and scooped out the seeds.|🍈
+blackberries|quả mâm xôi đen|We gathered ___ from the prickly bushes along the lane.
+figs|quả sung ngọt|Dried ___ are soft, sweet and full of tiny seeds.
+asparagus|măng tây|The long green spears of ___ taste lovely with butter.
+marrow|quả bí ngòi lớn|A ___ looks like a giant courgette.
+peppers|ớt chuông|She stuffed red and green ___ with rice.|🫑
+leeks|tỏi tây|We made soup with ___ and potatoes.
+peaches|quả đào|The ___ have soft furry skin and a hard stone.|🍑
+grapes|quả nho|Wine is made from ___.|🍇
+sweet corn|bắp ngọt|We boiled the ___ and ate it off the cob.|🌽`,"Anh-Anh: marrow, courgette; Anh-Mỹ: squash, zucchini."),
+28:W(`headlights|đèn pha|It's getting dark, so switch on your ___.
+change gear|sang số|You need to ___ when you slow down for a corner.
+lane|làn đường|Move into the left-hand ___ before you turn.
+skid|trượt bánh|The wheels may ___ on a wet road if you brake hard.
+driving licence|bằng lái xe|The police officer asked to see my ___.
+brake|đạp phanh|You must ___ at once if a child runs into the road.
+alarm|chuông báo động|The car ___ started screaming when someone touched the door.|🚨
+windscreen|kính chắn gió|The wipers cleared the rain from the ___.
+traffic jam|tắc đường|We were stuck in a ___ for two hours.
+overtake|vượt xe|Never ___ on a bend where you can't see ahead.
+clutch|chân côn (bộ ly hợp)|In a manual car, your left foot works the ___.
+handbrake|phanh tay|Pull on the ___ when you park on a slope.
+airbag|túi khí|The ___ saved the driver's life in the collision.
+seatbelt|dây an toàn|Please fasten your ___ before we set off.
+central locking|khóa cửa trung tâm|With ___, one click locks all the doors.`,"Anh-Mỹ: windscreen = windshield, boot = trunk, tyre = tire. Cản xe: bumper (Anh) = fender (Mỹ)."),
+29:W(`special effects|kỹ xảo|The ___ made it look as if the whole city was exploding.
+producer|nhà sản xuất phim|The ___ raised millions to pay for the movie.
+movie theater|rạp chiếu phim (Mỹ)|In New York we went to a ___ to see the new release.
+screen|màn ảnh|The picture appeared on a huge white ___.
+Hollywood|kinh đô điện ảnh Mỹ|Many young actors move to ___ hoping to become famous.
+subtitles|phụ đề|The film was in Korean, so I read the ___.
+camera|máy quay|The actor looked straight into the ___.|🎥
+crew|đoàn làm phim|The film ___ set up the lights before the actors arrived.
+star|ngôi sao điện ảnh|After that hit movie, she became a big ___.|🌟
+director|đạo diễn|The ___ shouted "Action!" and the scene began.
+dubbed|được lồng tiếng|The cartoon was ___ into Vietnamese, so the characters spoke our language.
+title|tên phim|I've seen it, but I can't remember the ___.`,"Dubbed = lồng tiếng; subtitled = làm phụ đề."),
+30:W(`brush|cọ vẽ|She dipped her ___ into the red paint.|🖌️
+fresco|tranh tường vẽ trên vữa ướt|The ___ on the church ceiling was painted on wet plaster.
+impressionist|họa sĩ trường phái ấn tượng|Monet was an ___ who loved painting light on water.
+mural|tranh tường|Students painted a huge ___ along the school wall.
+oils|sơn dầu|He paints portraits in ___ on canvas.
+old master|danh họa thời xưa, tác phẩm của họ|The museum paid a fortune for an ___ from the 17th century.
+paint|sơn, màu vẽ|Wait for the ___ to dry before you touch the picture.
+water colour|màu nước|Her ___ of the lake has soft, pale shades.
+bronze|đồng thiếc|The athlete's statue was cast in ___.
+drill|mũi khoan, máy khoan|He used a ___ to bore holes in the block.
+hammer|cái búa|The artist tapped the chisel with a ___.|🔨
+marble|đá cẩm thạch|The famous white statue was carved from Italian ___.
+metal|kim loại|She welds scraps of ___ into modern figures.
+sculptor|nhà điêu khắc|The ___ spent a year carving the figure.
+stone|đá|The lions at the gate are carved from grey ___.|🪨
+wood|gỗ|He whittled a small bird out of a piece of ___.|🪵
+black and white|đen trắng|Old ___ photos have no colour at all.
+digital|kỹ thuật số|With a ___ camera you can see your pictures immediately.
+film|phim chụp ảnh|He loaded a new roll of ___ into his old camera.|🎞️
+flash|đèn flash|It was dark, so the camera's ___ went off.
+lens|ống kính|Clean the ___ or your photos will be blurry.
+transparency|phim dương bản, giấy trong để chiếu|The photographer held the ___ up to the light to view the image.
+wide angle|góc rộng|Use a ___ lens to fit the whole mountain in the picture.
+35mm|cỡ phim 35 mm|For years the standard film for ordinary cameras was ___.
+fever|cơn sốt|The child has a high ___ and needs to see a doctor.|🤒
+news|tin tức|I have some good ___: you passed the exam!
+passage|lối đi hẹp; đoạn văn|A narrow ___ leads from the kitchen to the back door.
+scarf|khăn quàng cổ|Wrap this woollen ___ around your neck.|🧣
+swallow|chim én; nuốt|My throat is so sore that it hurts to ___.
+tide|thủy triều|When the ___ goes out, we can walk across the sand to the island.
+weapon|vũ khí|The police searched for the ___ used in the attack.
+whistle|cái còi|The referee blew his ___ to stop the game.`,"Painting: oils, water colour; sculpture: bronze, marble; photography: lens, flash. Từ không liên quan đến mỹ thuật: fever, news, passage, scarf, swallow, tide, weapon, whistle."),
+31:W(`employees|nhân viên|The firm has two hundred ___ on its payroll.
+assembly line|dây chuyền lắp ráp|Each worker on the ___ fits just one part to the car.
+market forces|quy luật thị trường|Prices rise and fall according to ___, not government orders.
+exports|hàng xuất khẩu|Coffee is one of the country's main ___.
+shareholder|cổ đông|As a ___, she can vote at the company's annual meeting.
+chief executive|giám đốc điều hành|The ___ announced a new strategy for the whole company.
+union|công đoàn|The ___ is asking for better pay for its members.
+profit|lợi nhuận|After paying all the bills, we made a small ___.
+research and development|nghiên cứu và phát triển|The company spends millions on ___ to create new products.
+customers|khách hàng|The shop offers discounts to loyal ___.
+shares|cổ phần|He bought ___ in a software company.
+costs|chi phí|We must cut ___ such as rent and electricity.
+salary|lương tháng|Her ___ is paid into her bank on the last day of each month.
+investment|khoản đầu tư|The new machines are an ___ that will pay off in a few years.
+multi-national|tập đoàn đa quốc gia|He works for a ___ with offices in forty countries.`,"Salary là lương theo tháng/năm; wage là lương theo giờ hoặc tuần."),
+32:PR(`pace|peace|tốc độ, bước đi|peace = hòa bình
+crates|craters|thùng thưa đựng hàng|craters = miệng hố
+hosts|ghosts|chủ nhà|ghosts = ma
+pints|points|panh (đơn vị đo)|points = điểm số
+roof|proof|mái nhà|proof = bằng chứng
+pear|spear|quả lê|spear = cái giáo
+ray|tray|tia sáng|tray = cái khay
+cow|crow|con bò cái|crow = con quạ
+cars|cards|ô tô|cards = quân bài
+plane|planet|máy bay|planet = hành tinh
+pot|port|cái nồi, chậu|port = thành phố cảng
+beds|beads|giường|beads = hạt chuỗi
+hares|shares|thỏ rừng|shares = cổ phiếu
+steam|stream|hơi nước|stream = dòng suối
+cub|club|thú con|club = câu lạc bộ
+chin|chain|cằm|chain = sợi dây chuyền, xích
+pants|plants|quần|plants = thực vật
+axes|faxes|cái rìu (số nhiều)|faxes = bản fax
+bed|bend|cái giường|bend = khúc cua
+ice|mice|băng, đá|mice = những con chuột`,"Chỉ thêm một chữ cái là đổi nghĩa và đôi khi đổi cả cách đọc."),
+33:W(`surprise|điều bất ngờ|The party was a complete ___; I had no idea.
+swallowed|đã nuốt|The baby has ___ a coin, so call the doctor!
+magnet|nam châm|A ___ will pick up iron nails.|🧲
+tight|chật|These jeans are so ___ that I can't sit down.
+money back|tiền hoàn lại|The kettle was broken, so I asked for my ___.
+parrot|con vẹt|Our ___ can say "hello".|🦜
+channels|kênh truyền hình|He keeps changing ___ and never watches anything to the end.
+programme|chương trình|What time does your favourite ___ start?
+queue|hàng người xếp hàng|There was a long ___ at the bus stop.
+listening to|nghe|She was ___ the radio with her headphones on.
+too high|quá cao|You aimed ___ and missed the target completely.
+a bit late|hơi trễ|The train is ___ today, only five minutes or so.`,"Swallow vừa là động từ \"nuốt\" vừa là danh từ \"chim én\"."),
+34:W(`dam|con đập|The ___ holds back the river to make electricity.
+reservoir|hồ chứa nước|The city's drinking water comes from a ___ in the hills.
+harbour|bến cảng|The fishing boats sheltered in the ___ during the storm.
+channel|eo biển hẹp|Ships sail through the ___ between the two islands.
+canal|kênh đào|Workers dug a ___ to link the two rivers.
+bay|vịnh|We swam in a quiet ___ where the coast curves inwards.
+plain|đồng bằng|The flat ___ stretched for miles without a single hill.
+wetland|vùng đất ngập nước|Many water birds nest in the marshy ___.
+estuary|cửa sông|In the ___, fresh river water mixes with the salty sea.
+peninsula|bán đảo|A ___ has water on three sides.
+volcano|núi lửa|Lava poured from the ___.|🌋
+plateau|cao nguyên|The village sits on a high, flat ___.
+foothills|vùng đồi chân núi|We walked through the ___ before climbing the mountain itself.`,"Canal là kênh do người đào; channel là eo nước tự nhiên rộng hơn."),
+35:MC(`Car: the English for "chân côn" is ___.|clutch|brake|headlight|clutch = chân côn; brake = phanh; headlight = đèn pha
+Car: the English for "phanh" is ___.|brake|headlight|wheel|brake = phanh; headlight = đèn pha; wheel = bánh xe
+Car: the English for "đèn pha" is ___.|headlight|wheel|clutch|headlight = đèn pha; wheel = bánh xe; clutch = chân côn
+Car: the English for "bánh xe" is ___.|wheel|clutch|brake|wheel = bánh xe; clutch = chân côn; brake = phanh
+Book: the English for "bìa sách" is ___.|cover|title|chapter|cover = bìa sách; title = tên sách; chapter = chương
+Book: the English for "tên sách" is ___.|title|chapter|author|title = tên sách; chapter = chương; author = tác giả
+Book: the English for "chương" is ___.|chapter|author|cover|chapter = chương; author = tác giả; cover = bìa sách
+Book: the English for "tác giả" is ___.|author|cover|title|author = tác giả; cover = bìa sách; title = tên sách
+Hospital: the English for "khoa hoặc phòng bệnh" is ___.|ward|surgeon|theatre|ward = khoa hoặc phòng bệnh; surgeon = bác sĩ phẫu thuật; theatre = phòng mổ
+Hospital: the English for "bác sĩ phẫu thuật" is ___.|surgeon|theatre|operation|surgeon = bác sĩ phẫu thuật; theatre = phòng mổ; operation = ca phẫu thuật
+Hospital: the English for "phòng mổ" is ___.|theatre|operation|ward|theatre = phòng mổ; operation = ca phẫu thuật; ward = khoa hoặc phòng bệnh
+Hospital: the English for "ca phẫu thuật" is ___.|operation|ward|surgeon|operation = ca phẫu thuật; ward = khoa hoặc phòng bệnh; surgeon = bác sĩ phẫu thuật
+Bank: the English for "tiền gửi" is ___.|deposit|cash|loan|deposit = tiền gửi; cash = tiền mặt; loan = khoản vay
+Bank: the English for "tiền mặt" is ___.|cash|loan|cheque|cash = tiền mặt; loan = khoản vay; cheque = tờ séc
+Bank: the English for "khoản vay" is ___.|loan|cheque|deposit|loan = khoản vay; cheque = tờ séc; deposit = tiền gửi
+Bank: the English for "tờ séc" is ___.|cheque|deposit|cash|cheque = tờ séc; deposit = tiền gửi; cash = tiền mặt
+Telephone: the English for "quay số" is ___.|dial|code|mobile|dial = quay số; code = mã vùng; mobile = điện thoại di động
+Telephone: the English for "mã vùng" is ___.|code|mobile|hold|code = mã vùng; mobile = điện thoại di động; hold = giữ máy
+Telephone: the English for "điện thoại di động" is ___.|mobile|hold|dial|mobile = điện thoại di động; hold = giữ máy; dial = quay số
+Telephone: the English for "giữ máy" is ___.|hold|dial|code|hold = giữ máy; dial = quay số; code = mã vùng
+Cards: the English for "quân át" is ___.|ace|pack|hearts|ace = quân át; pack = bộ bài; hearts = chất cơ
+Cards: the English for "bộ bài" is ___.|pack|hearts|spades|pack = bộ bài; hearts = chất cơ; spades = chất bích
+Cards: the English for "chất cơ" is ___.|hearts|spades|ace|hearts = chất cơ; spades = chất bích; ace = quân át
+Cards: the English for "chất bích" is ___.|spades|ace|pack|spades = chất bích; ace = quân át; pack = bộ bài
+Maths: the English for "căn số" is ___.|root|square|divide|root = căn số; square = bình phương; divide = chia
+Maths: the English for "bình phương" is ___.|square|divide|fraction|square = bình phương; divide = chia; fraction = phân số
+Maths: the English for "chia" is ___.|divide|fraction|root|divide = chia; fraction = phân số; root = căn số
+Maths: the English for "phân số" is ___.|fraction|root|square|fraction = phân số; root = căn số; square = bình phương
+Tree: the English for "những chiếc lá" is ___.|leaves|branch|trunk|leaves = những chiếc lá; branch = cành cây; trunk = thân cây
+Tree: the English for "cành cây" is ___.|branch|trunk|rings|branch = cành cây; trunk = thân cây; rings = vòng tuổi
+Tree: the English for "thân cây" is ___.|trunk|rings|leaves|trunk = thân cây; rings = vòng tuổi; leaves = những chiếc lá
+Tree: the English for "vòng tuổi" is ___.|rings|leaves|branch|rings = vòng tuổi; leaves = những chiếc lá; branch = cành cây
+Eye: the English for "con ngươi" is ___.|pupil|iris|contact lens|pupil = con ngươi; iris = mống mắt; contact lens = kính áp tròng
+Eye: the English for "mống mắt" is ___.|iris|contact lens|wink|iris = mống mắt; contact lens = kính áp tròng; wink = nháy mắt
+Eye: the English for "kính áp tròng" is ___.|contact lens|wink|pupil|contact lens = kính áp tròng; wink = nháy mắt; pupil = con ngươi
+Eye: the English for "nháy mắt" is ___.|wink|pupil|iris|wink = nháy mắt; pupil = con ngươi; iris = mống mắt
+Weather: the English for "áp suất" is ___.|pressure|forecast|change|pressure = áp suất; forecast = dự báo; change = sự thay đổi
+Weather: the English for "dự báo" is ___.|forecast|change|temperature|forecast = dự báo; change = sự thay đổi; temperature = nhiệt độ
+Weather: the English for "sự thay đổi" is ___.|change|temperature|pressure|change = sự thay đổi; temperature = nhiệt độ; pressure = áp suất
+Weather: the English for "nhiệt độ" is ___.|temperature|pressure|forecast|temperature = nhiệt độ; pressure = áp suất; forecast = dự báo
+Newspaper: the English for "cột báo" is ___.|column|editor|section|column = cột báo; editor = biên tập viên; section = chuyên mục
+Newspaper: the English for "biên tập viên" is ___.|editor|section|article|editor = biên tập viên; section = chuyên mục; article = bài báo
+Newspaper: the English for "chuyên mục" is ___.|section|article|column|section = chuyên mục; article = bài báo; column = cột báo
+Newspaper: the English for "bài báo" is ___.|article|column|editor|article = bài báo; column = cột báo; editor = biên tập viên
+Painting: the English for "khung tranh" is ___.|frame|portrait|landscape|frame = khung tranh; portrait = tranh chân dung; landscape = tranh phong cảnh
+Painting: the English for "tranh chân dung" is ___.|portrait|landscape|signature|portrait = tranh chân dung; landscape = tranh phong cảnh; signature = chữ ký
+Painting: the English for "tranh phong cảnh" is ___.|landscape|signature|frame|landscape = tranh phong cảnh; signature = chữ ký; frame = khung tranh
+Painting: the English for "chữ ký" is ___.|signature|frame|portrait|signature = chữ ký; frame = khung tranh; portrait = tranh chân dung
+Dog: the English for "dây dắt" is ___.|lead|bone|smell|lead = dây dắt; bone = khúc xương; smell = đánh hơi
+Dog: the English for "khúc xương" is ___.|bone|smell|basket|bone = khúc xương; smell = đánh hơi; basket = giỏ nằm
+Dog: the English for "đánh hơi" is ___.|smell|basket|lead|smell = đánh hơi; basket = giỏ nằm; lead = dây dắt
+Dog: the English for "giỏ nằm" is ___.|basket|lead|bone|basket = giỏ nằm; lead = dây dắt; bone = khúc xương
+Computer: the English for "chuột máy tính" is ___.|mouse|screen|program|mouse = chuột máy tính; screen = màn hình; program = chương trình máy tính
+Computer: the English for "màn hình" is ___.|screen|program|crash|screen = màn hình; program = chương trình máy tính; crash = bị sập hoặc treo máy
+Computer: the English for "chương trình máy tính" is ___.|program|crash|mouse|program = chương trình máy tính; crash = bị sập hoặc treo máy; mouse = chuột máy tính
+Computer: the English for "bị sập hoặc treo máy" is ___.|crash|mouse|screen|crash = bị sập hoặc treo máy; mouse = chuột máy tính; screen = màn hình
+Police: the English for "viên cảnh sát" is ___.|officer|arrest|station|officer = viên cảnh sát; arrest = bắt giữ; station = đồn cảnh sát
+Police: the English for "bắt giữ" is ___.|arrest|station|question|arrest = bắt giữ; station = đồn cảnh sát; question = thẩm vấn
+Police: the English for "đồn cảnh sát" is ___.|station|question|officer|station = đồn cảnh sát; question = thẩm vấn; officer = viên cảnh sát
+Police: the English for "thẩm vấn" is ___.|question|officer|arrest|question = thẩm vấn; officer = viên cảnh sát; arrest = bắt giữ
+Tennis: the English for "cây vợt" is ___.|racket|net|service|racket = cây vợt; net = lưới; service = cú giao bóng
+Tennis: the English for "lưới" is ___.|net|service|love|net = lưới; service = cú giao bóng; love = điểm số 0
+Tennis: the English for "cú giao bóng" is ___.|service|love|racket|service = cú giao bóng; love = điểm số 0; racket = cây vợt
+Tennis: the English for "điểm số 0" is ___.|love|racket|net|love = điểm số 0; racket = cây vợt; net = lưới`,"Mỗi nhóm bốn từ cùng một chủ đề. Trong tennis, love nghĩa là 0 điểm; trong bệnh viện Anh, theatre là phòng mổ."),
+36:W(`quarter-final|vòng tứ kết|Eight teams are left, so each plays in a ___.
+semi-final|trận bán kết|Win the ___ and you'll play for the trophy.
+final|trận chung kết|The two best teams meet in the ___.
+goals|bàn thắng|He scored two ___ in the first half.
+scored|ghi bàn|Our striker ___ in the last minute.
+beat|đánh bại|We ___ them 3-1 yesterday.
+lost|thua|They ___ the match by a single point.
+played|thi đấu với|On Saturday our team ___ against a side from the north.
+winner|đội thắng, người thắng|The ___ receives a silver cup.|🏆
+twice as many|nhiều gấp đôi|We have ___ fans as they do: 200 against 100.`,"Beat + đối thủ; win + giải thưởng hoặc trận đấu."),
+37:W(`hero|nhân vật chính, anh hùng|The ___ of the story saves the village from the flood.|🦸
+buffalo|con trâu|A ___ with long curved horns was wallowing in the mud.|🐃
+echo|tiếng vọng|We shouted in the cave and heard an ___.
+patio|sân lát cạnh nhà|We had lunch on the stone ___ in the garden.
+mosquito|con muỗi|Malaria is spread by the ___.|🦟
+polo|mã cầu, bóng nước|Water ___ is a tough game played in a swimming pool.|🤽
+ghetto|khu ổ chuột biệt lập|He grew up in a poor ___ where one minority was forced to live.
+tango|điệu tango|The couple danced a passionate Argentine ___.
+casino|sòng bạc|He lost all his money playing roulette at the ___.|🎰
+polio|bệnh bại liệt|Children are vaccinated against ___.
+volcano|núi lửa|The ___ erupted, sending ash into the sky.|🌋
+piano|đàn piano|She sat down at the ___ and played the keys softly.|🎹
+studio|xưởng vẽ, phòng chụp|The painter works in a bright ___ at the top of the house.
+cargo|hàng hóa chuyên chở|The ship was carrying a ___ of rice.
+halo|vầng hào quang|In the painting, a golden ___ surrounds the saint's head.|😇`,"Số nhiều của từ tận cùng -o: heroes, echoes nhưng pianos, studios."),
+38:W(`back up|ủng hộ|If I complain, will you ___ my story?
+keep up with|theo kịp|You walk so fast that I can't ___ you.
+look down on|coi thường|Rich people shouldn't ___ the poor.
+break up|chia tay|They argue so much that they may ___ soon.
+let down|làm thất vọng|I promised to help, and I won't ___ my friends.
+go round|đủ chia cho mọi người|Are there enough chairs to ___?
+go through|trải qua (khó khăn)|No one should have to ___ such pain.
+hold down|giữ được (việc làm)|He is too lazy to ___ a job for more than a month.
+do up|sửa sang, trang trí lại|We plan to ___ the old kitchen this summer.
+take on|nhận thêm (việc)|I'm too busy to ___ any new projects.
+hang out with|đi chơi, tụ tập với|On Saturdays I like to ___ my friends at the park.
+go into|giải thích chi tiết|It's a long story; I won't ___ the details.
+get off|thoát tội, chỉ bị phạt nhẹ|With a good lawyer, he might ___ with a small fine.
+turn off|làm mất hứng, làm ghê|The smell of fish can really ___ some people.
+take in|tiếp thu, hiểu|There was too much information for me to ___.`,"Tiểu từ off thường mang nghĩa ngừng hoặc tách khỏi: turn off, put off."),
+39:PR(`bill|check|hóa đơn nhà hàng
+caretaker|janitor|người trông coi, lao công tòa nhà
+wardrobe|closet|tủ quần áo
+nappy|diaper|tã lót
+waistcoat|vest|áo gi-lê
+number plate|license plate|biển số xe
+gear stick|shift|cần số
+darling|honey|em yêu, anh yêu
+go out with|date|hẹn hò
+break|recess|giờ ra chơi`,"Cột trái là Anh-Anh, cột phải là Anh-Mỹ. Mỹ viết color, humor, honor."),
+40:W(`giant|người khổng lồ|The ___ was so tall that he stepped over houses.
+witch|mụ phù thủy|The ___ flew across the sky on her broomstick.|🧙‍♀️
+dragon|con rồng|The ___ breathed fire at the knight.|🐉
+ghost|con ma|People say a white ___ walks through the walls at night.|👻
+vampire|ma cà rồng|A ___ drinks blood and fears the sunlight.|🧛
+unicorn|kỳ lân một sừng|A ___ looks like a horse with one horn on its head.|🦄
+wizard|pháp sư|The old ___ with a long beard cast a spell.|🧙‍♂️
+monster|quái vật|Some claim a huge ___ lives at the bottom of the lake.
+fairy|tiên nữ|The tiny ___ waved her wand and spread her wings.|🧚
+alien|người ngoài hành tinh|The film shows an ___ arriving from another planet.|👽`,"Witch thường là nữ, wizard thường là nam."),
+41:MC(`The neighbour accused him ___ stealing her bicycle.|of|for|with|accuse somebody of = buộc tội ai về việc gì
+I want to apologize ___ losing your umbrella.|for|of|with|apologize for = xin lỗi về
+Her father doesn't approve ___ smoking.|of|to|for|approve of = tán thành
+Do you believe ___ life on other planets?|in|on|at|believe in = tin vào sự tồn tại
+You can always rely ___ Nam to keep a secret.|on|in|at|rely on = trông cậy vào
+I was annoyed ___ my brother for eating my cake.|with|on|of|annoyed with somebody = bực ai
+Please don't laugh ___ my accent.|at|on|for|laugh at = cười nhạo
+Who is responsible ___ locking the doors tonight?|for|of|on|responsible for = chịu trách nhiệm về
+How do you cope ___ so much homework?|with|up|to|cope with = đương đầu, xoay xở với
+Many residents object ___ the new motorway.|to|at|with|object to = phản đối
+The driver was charged ___ dangerous driving.|with|of|at|be charged with = bị buộc tội
+I really respect her ___ her honesty.|for|of|at|respect somebody for = kính trọng ai vì
+They decided to invest ___ renewable energy.|in|on|for|invest in = đầu tư vào`,"Sau giới từ, động từ ở dạng V-ing: apologize for being late."),
+42:PR(`yards|years|thước Anh (đơn vị dài)|từ đúng: yards; in nhầm: years
+told|old|đã được báo, kể|từ đúng: told; in nhầm: old
+beard|bear|bộ râu|từ đúng: beard; in nhầm: bear
+ultra-violet|ultra violent|tia cực tím|violent = hung bạo
+books|boots|sách|boots = ủng
+window|widow|cửa sổ|widow = góa phụ
+ice-cold|nice-cold|lạnh như băng|nice = dễ chịu
+plane|planet|máy bay|planet = hành tinh
+Prince|Prints|hoàng tử|prints = bản in
+goals|goats|bàn thắng|goats = con dê
+battle|bottle|trận đánh|bottle = cái chai
+horse|house|con ngựa|house = ngôi nhà`,"Sai một chữ cái là nghĩa đổi hẳn, nên luôn đọc lại bài viết."),
+43:W(`rain forest|rừng mưa nhiệt đới|Thousands of species live in the Amazon ___.
+recycling|tái chế|___ old bottles means less rubbish goes into the ground.|♻️
+ozone layer|tầng ô-zôn|The ___ protects us from the sun's ultra-violet rays.
+greenhouse|nhà kính|Carbon dioxide is one of the main ___ gases.
+warming|sự nóng lên|Global ___ is melting the polar ice.
+pollution|ô nhiễm|The factory was blamed for the ___ of the river.
+alternative|thay thế|Wind power is an ___ source of energy to coal.
+solar|thuộc mặt trời|We put ___ panels on the roof to make electricity from sunlight.|☀️
+species|loài|The panda is a rare ___ that needs protection.
+public|công cộng|Take ___ transport, such as the bus, to reduce traffic.
+fossil|hóa thạch|Burning ___ fuels releases carbon dioxide.
+acid|a-xít|___ rain damages trees and old stone buildings.`,"Cụm quan trọng: global warming, greenhouse effect, fossil fuels, acid rain."),
+44:W(`accordion|đàn phong cầm|He squeezed the ___ open and shut while pressing the keys.|🪗
+acoustic guitar|đàn ghi-ta thùng|You can play an ___ by the campfire without any electricity.
+clarinet|kèn clarinet|The ___ is a black woodwind instrument with a single reed.
+double bass|đàn công-bát|The ___ is so big that the player stands to play its low notes.
+drums|bộ trống|He hit the ___ with two sticks to keep the beat.|🥁
+electric guitar|đàn ghi-ta điện|The rock star plugged his ___ into the amplifier.|🎸
+flute|sáo ngang|She holds the silver ___ sideways and blows across a hole.
+French horn|kèn cor|The ___ has a long tube curled into a circle.
+keyboard|đàn phím điện tử|The band's ___ can imitate dozens of sounds electronically.
+mouth organ|kèn harmonica|He pulled a little ___ from his pocket and blew a tune.
+piano|đàn dương cầm|The grand ___ has black and white keys and three legs.|🎹
+saxophone|kèn saxophone|Jazz fans love the sound of the ___.|🎷
+trombone|kèn trombone|You change notes on the ___ by moving a long slide.
+trumpet|kèn trumpet|The ___ is a bright brass instrument with three valves.|🎺
+violin|đàn vĩ cầm|She tucked the ___ under her chin and drew the bow.|🎻`,"Dùng the với tên nhạc cụ khi nói chơi đàn: play the piano. Các loại trống: bass drum, snare drum, bongo drum; các loại saxophone: soprano, alto, tenor, baritone."),
+45:MC(`Luckily, the whole crew ___ the storm.|survived|recovered|relieved|survive = sống sót qua
+Our ___ from Hanoi to Hue by motorbike took two days.|journey|travel|voyage|journey = chuyến đi; voyage thường đi biển; travel không đếm được
+The doctor received an ___ call and left at once.|urgent|hasty|eager|urgent = khẩn cấp
+I'd like to ___ on a cooking course.|enrol|enlist|inscribe|enrol on a course = ghi danh
+___ it was raining, we went for a walk.|Although|Despite|In spite of|although + mệnh đề; despite + danh từ
+This orange is sweet, but it is full of little ___.|pips|stones|shells|pips là hạt nhỏ của cam, chanh, táo
+Many readers ___ to this magazine and get it by post.|subscribe|join|support|subscribe to = đặt mua dài hạn
+You may have to pay import ___ on goods bought abroad.|duty|fine|expense|duty = thuế hải quan
+The train leaves at seven o'clock ___, so don't be late.|sharp|exact|immediately|seven o'clock sharp = đúng 7 giờ
+My boss won't ___ me leave early.|let|allow|permit|let + O + V không to; allow/permit + to V
+We had no ___ but to walk home.|choice|chance|hope|have no choice but to = buộc phải
+Our cake was baked in the ___ of a heart.|shape|figure|design|in the shape of = có hình
+It is ___ that you take this medicine; without it you could die.|vital|hasty|eager|vital = sống còn, cực kỳ quan trọng
+The sea ___ from Dover to Calais was very rough.|crossing|travel|voyager|crossing = chuyến vượt biển, sông
+Everyone was singing, so I decided to ___.|join in|enrol|subscribe|join in = cùng tham gia
+I haven't seen her ___ 2019.|since|although|despite|since + mốc thời gian = từ khi
+She planted some tomato ___ in a pot.|seeds|shells|peels|seeds = hạt giống
+The bus is never ___; I always have to wait.|on time|sharp|exact|on time = đúng giờ`,"Chú ý cấu trúc đi sau từ: let me go, nhưng allow me to go."),
+46:PR(`peculiar|odd|kỳ lạ
+shy|reserved|rụt rè, kín đáo
+attractive|good-looking|ưa nhìn
+authentic|genuine|chính cống, thật
+cheeky|rude|hỗn xược
+unbelievable|incredible|khó tin
+enjoyable|pleasant|thú vị, dễ chịu
+enormous|huge|to lớn
+sufficient|enough|đủ
+appalling|terrible|kinh khủng
+keen|enthusiastic|hăng hái
+used|accustomed|đã quen
+artificial|unnatural|nhân tạo, không tự nhiên
+not guilty|innocent|vô tội
+likely|probable|có khả năng xảy ra`,"Từ ngắn thường dùng trong văn nói; từ dài trang trọng hơn."),
+47:MC(`Forgetting your own password is a ___ mistake that everyone recognises.|classic|classical|classy|a classic mistake = lỗi điển hình
+The government's ___ policy aims to reduce unemployment.|economic|economical|economist|economic = thuộc kinh tế
+This medicine is very ___ against headaches.|effective|efficient|affective|effective = hiệu nghiệm
+You must be over eighteen to be ___ to vote.|eligible|illegible|legible|eligible = đủ tư cách
+Will the new tax ___ small businesses?|affect|effect|effort|affect (động từ) = ảnh hưởng
+There is ___ that the match will be cancelled.|a possibility|an opportunity|a chance to|a possibility = khả năng xảy ra
+They said 50 guests, but the ___ number was 80.|actual|topical|typical|actual = thực tế
+Dark clouds showed that a storm was ___.|imminent|eminent|immense|imminent = sắp xảy ra; eminent = lỗi lạc
+We did everything ___ possible to save him.|humanly|humanely|humane|humanly possible = trong khả năng con người
+The family photos are ___ to me; no money could replace them.|priceless|worthless|valueless|priceless = vô giá; worthless = vô giá trị`,"Priceless là vô giá (rất quý), không phải không có giá trị."),
+48:W(`fine|tiền phạt|I got a ___ for parking in the wrong place.
+reward|tiền thưởng (cho người giúp đỡ)|They are offering a ___ to anyone who finds their lost dog.
+affluent|giàu có|They live in an ___ suburb full of large houses.
+commission|tiền hoa hồng|Car dealers earn a ___ on every vehicle they sell.
+interest|tiền lãi|The bank charges 8% ___ on the loan.
+fare|tiền vé xe, tàu, máy bay|The bus ___ to the city centre has gone up.
+inheritance|tài sản thừa kế|She bought a house with the ___ from her grandfather.
+duty|thuế nhập khẩu, thuế tiêu thụ|There is a high ___ on imported tobacco.
+ransom|tiền chuộc|The kidnappers demanded a huge ___.
+royalties|tiền bản quyền tác giả|The author still receives ___ from her first novel.
+discount|khoản giảm giá|Students get a 10% ___ at this bookshop.
+fee|phí dịch vụ chuyên môn|The lawyer's ___ was higher than we expected.
+bargain|món hời|At half price, that coat was a real ___.
+refund|tiền hoàn lại|The shop gave me a full ___ for the faulty radio.
+poverty|sự nghèo đói|Millions of families still live in ___.`,"Fee: phí cho chuyên gia; fare: vé đi lại; fine: tiền phạt."),
+49:MC(`The garden smells lovely because every ___ is in bloom.|flower|flour|floor|flour (bột mì) phát âm giống flower
+His rude remarks were deeply ___ to everyone.|offensive|defensive|attentive|offensive = xúc phạm
+The children are ___ to open their presents.|eager|eagle|eagerly|eager đồng nghĩa keen: be eager to do
+The cinema had a huge ___ on the wall advertising the new film.|poster|label|postcard|label là nhãn dán trên sản phẩm
+We stopped to admire the mountain ___.|scenery|scenario|sceneries|scenery không đếm được
+The nurse has twenty ___ to look after.|patients|patience|patient|patient = bệnh nhân; patience = sự kiên nhẫn
+She was filled with ___ when her old dog died.|sorrow|sorry|borrow|sorrow = nỗi buồn sâu sắc
+The captain and his ___ prepared the ship to sail.|crew|cast|staffs|crew: thủy thủ đoàn; cast: dàn diễn viên
+A pentagon has ___ sides.|five|seven|eight|pentagon = ngũ giác
+Put the suitcase in the ___ of the car.|boot|bonnet|glove compartment|boot = cốp; bonnet = nắp ca-pô
+On such a low wage, it's hard to make ends ___.|meet|meat|join|make ends meet = đủ sống
+She combs her hair with a ___ down the middle.|parting|part-time|departure|parting = đường ngôi
+Add some chopped ___ and ginger to the pan.|garlic|garage|garland|garlic = tỏi
+When taking a photo, British people say "___!" to make you smile.|Cheese|Cheers|Chess|Cheers dùng khi nâng ly hoặc cảm ơn
+The plates and cups go in the ___ cupboard.|crockery|cutlery|cookery|crockery: bát đĩa sứ; cutlery: dao nĩa`,"Cẩn thận các từ nghe gần giống nhau: patient/patience, crew/cast."),
+50:MC(`Which word rhymes with "ache"? ___|break|afraid|bare|vần /eɪk/: ache = đau nhức; break = làm vỡ
+Which word rhymes with "break"? ___|fake|delayed|chair|vần /eɪk/: break = làm vỡ; fake = giả
+Which word rhymes with "fake"? ___|opaque|maid|heir|vần /eɪk/: fake = giả; opaque = mờ đục
+Which word rhymes with "opaque"? ___|snake|obeyed|pear|vần /eɪk/: opaque = mờ đục; snake = con rắn
+Which word rhymes with "snake"? ___|ache|spade|where|vần /eɪk/: snake = con rắn; ache = đau nhức
+Which word rhymes with "afraid"? ___|delayed|amaze|buy|vần /eɪd/: afraid = sợ hãi; delayed = bị hoãn
+Which word rhymes with "delayed"? ___|maid|delays|dye|vần /eɪd/: delayed = bị hoãn; maid = người giúp việc nữ
+Which word rhymes with "maid"? ___|obeyed|phrase|high|vần /eɪd/: maid = người giúp việc nữ; obeyed = đã vâng lời
+Which word rhymes with "obeyed"? ___|spade|praise|reply|vần /eɪd/: obeyed = đã vâng lời; spade = cái xẻng
+Which word rhymes with "spade"? ___|afraid|weighs|thigh|vần /eɪd/: spade = cái xẻng; afraid = sợ hãi
+Which word rhymes with "amaze"? ___|delays|bare|campaign|vần /eɪz/: amaze = làm kinh ngạc; delays = sự chậm trễ
+Which word rhymes with "delays"? ___|phrase|chair|champagne|vần /eɪz/: delays = sự chậm trễ; phrase = cụm từ
+Which word rhymes with "phrase"? ___|praise|heir|humane|vần /eɪz/: phrase = cụm từ; praise = khen ngợi
+Which word rhymes with "praise"? ___|weighs|pear|vain|vần /eɪz/: praise = khen ngợi; weighs = cân nặng
+Which word rhymes with "weighs"? ___|amaze|where|vein|vần /eɪz/: weighs = cân nặng; amaze = làm kinh ngạc
+Which word rhymes with "bare"? ___|chair|buy|crate|vần /eə/: bare = trần trụi; chair = cái ghế
+Which word rhymes with "chair"? ___|heir|dye|eight|vần /eə/: chair = cái ghế; heir = người thừa kế
+Which word rhymes with "heir"? ___|pear|high|great|vần /eə/: heir = người thừa kế; pear = quả lê
+Which word rhymes with "pear"? ___|where|reply|straight|vần /eə/: pear = quả lê; where = ở đâu
+Which word rhymes with "where"? ___|bare|thigh|wait|vần /eə/: where = ở đâu; bare = trần trụi
+Which word rhymes with "buy"? ___|dye|campaign|degree|vần /aɪ/: buy = mua; dye = nhuộm
+Which word rhymes with "dye"? ___|high|champagne|flea|vần /aɪ/: dye = nhuộm; high = cao
+Which word rhymes with "high"? ___|reply|humane|key|vần /aɪ/: high = cao; reply = trả lời
+Which word rhymes with "reply"? ___|thigh|vain|knee|vần /aɪ/: reply = trả lời; thigh = đùi
+Which word rhymes with "thigh"? ___|buy|vein|quay|vần /aɪ/: thigh = đùi; buy = mua
+Which word rhymes with "campaign"? ___|champagne|crate|ache|vần /eɪn/: campaign = chiến dịch; champagne = rượu sâm panh
+Which word rhymes with "champagne"? ___|humane|eight|break|vần /eɪn/: champagne = rượu sâm panh; humane = nhân đạo
+Which word rhymes with "humane"? ___|vain|great|fake|vần /eɪn/: humane = nhân đạo; vain = tự phụ
+Which word rhymes with "vain"? ___|vein|straight|opaque|vần /eɪn/: vain = tự phụ; vein = tĩnh mạch
+Which word rhymes with "vein"? ___|campaign|wait|snake|vần /eɪn/: vein = tĩnh mạch; campaign = chiến dịch
+Which word rhymes with "crate"? ___|eight|degree|afraid|vần /eɪt/: crate = thùng thưa; eight = số tám
+Which word rhymes with "eight"? ___|great|flea|delayed|vần /eɪt/: eight = số tám; great = tuyệt vời
+Which word rhymes with "great"? ___|straight|key|maid|vần /eɪt/: great = tuyệt vời; straight = thẳng
+Which word rhymes with "straight"? ___|wait|knee|obeyed|vần /eɪt/: straight = thẳng; wait = chờ đợi
+Which word rhymes with "wait"? ___|crate|quay|spade|vần /eɪt/: wait = chờ đợi; crate = thùng thưa
+Which word rhymes with "degree"? ___|flea|ache|amaze|vần /iː/: degree = bằng cấp; flea = bọ chét
+Which word rhymes with "flea"? ___|key|break|delays|vần /iː/: flea = bọ chét; key = chìa khóa
+Which word rhymes with "key"? ___|knee|fake|phrase|vần /iː/: key = chìa khóa; knee = đầu gối
+Which word rhymes with "knee"? ___|quay|opaque|praise|vần /iː/: knee = đầu gối; quay = bến tàu
+Which word rhymes with "quay"? ___|degree|snake|weighs|vần /iː/: quay = bến tàu; degree = bằng cấp`,"Cách viết khác nhau vẫn có thể cùng vần: quay đọc là /kiː/, heir đọc là /eə/ (h câm)."),
+51:W(`steam|hơi nước|Clouds of ___ rose from the hot bath.
+steal|ăn cắp|It is wrong to ___ other people's ideas.
+resist|cưỡng lại|I can't ___ ice cream on a hot day.
+lift|thang máy|The ___ is broken, so we must use the stairs.|🛗
+petals|cánh hoa|The rose dropped its red ___ on the table.
+stage|sân khấu|The singer walked onto the ___ to loud applause.
+cheat|gian lận|Students who ___ in tests will be punished.
+tame|thuần hóa|It takes great patience to ___ a wild horse.
+north|phía bắc|Sa Pa is in the ___ of Vietnam.
+dare|dám|I didn't ___ to tell him the truth.
+media|giới truyền thông|The ___ reported the story all week.
+canoe|xuồng ca-nô|We paddled down the river in a ___.|🛶`,"Anagram: cùng chữ cái, đổi thứ tự: meats, steam; ocean, canoe."),
+52:W(`anger|sự tức giận|His face turned red with ___.|😠
+regret|sự hối tiếc|I now feel deep ___ for not visiting her sooner.
+hope|niềm hy vọng|We haven't given up ___ that things will improve.|🤞
+disappointment|nỗi thất vọng|To our great ___, the concert we had waited for was cancelled.|😞
+irritation|sự bực mình|He tried to hide his ___ at the constant tapping noise.|😒
+interest|sự quan tâm|She listened with great ___ and asked many questions.
+despair|sự tuyệt vọng|After losing everything, he sank into ___.
+delight|niềm vui sướng|The children screamed with ___ when they saw the puppy.|😄
+jealousy|sự ghen tuông|___ made him angry whenever she talked to another man.
+exhaustion|sự kiệt sức|The climber collapsed from ___.|😫
+infatuation|sự say mê mù quáng|It wasn't real love, just a teenage ___ that soon passed.|😍`,"Danh từ cảm xúc: with delight, in despair, out of jealousy."),
+53:W(`detective|thám tử|The ___ examined the fingerprints to solve the murder.|🕵️
+DJ|người chỉnh nhạc|The ___ mixed the tracks and everyone danced.
+pregnant woman|phụ nữ mang thai|Please give your seat to the ___; her baby is due next month.|🤰
+adolescent|thiếu niên|As an ___, he often argued with his parents.
+coach|huấn luyện viên|The ___ made the team run ten laps.
+accountant|kế toán|Our ___ checks the books and fills in the tax forms.
+conductor|nhạc trưởng|The ___ raised his baton and the orchestra began.
+organic farmer|nông dân trồng hữu cơ|The ___ grows vegetables without any chemicals.|🧑‍🌾
+physiotherapist|chuyên viên vật lý trị liệu|A ___ gave me exercises for my injured shoulder.
+optician|chuyên viên đo mắt, kính|The ___ tested my eyes and suggested glasses.|👓
+software engineer|kỹ sư phần mềm|The ___ fixed the bug in the program.|🧑‍💻
+pensioner|người hưởng lương hưu|My grandfather is a ___ who stopped working at 65.|🧓
+priest|linh mục|The ___ said a prayer in the church.
+marketing consultant|chuyên gia tư vấn tiếp thị|A ___ advised us how to sell the product to young people.
+victim of crime|nạn nhân của tội phạm|After the burglary, she got support as a ___.`,"Thêm -ist, -ian, -ant để chỉ người làm nghề: physiotherapist, optician. Thêm: politician (chính trị gia), sportswoman (nữ vận động viên)."),
+54:MC(`That short haircut really ___ you.|suits|fits|matches|suit = hợp với ai; fit = vừa kích cỡ
+Several guests ___ about the cold food.|complained|criticized|disapproved|complain about = phàn nàn
+Two monkeys ___ from the zoo last night.|escaped|released|eloped|escape from = trốn thoát; elope = trốn đi cưới
+Are you ___ in joining our chess club?|interested|keen|eager|interested in; keen on; eager to
+Mum gets very ___ if I come home late.|worried|insulted|exhausted|worried = lo lắng
+I can't go out; I'm a bit ___ of money this week.|short|lack|scarce|short of = thiếu
+The old iron gate has gone ___.|rusty|mouldy|rotten|rusty: gỉ (kim loại); rotten: thối, mục
+Don't take any ___ of what he says.|notice|attention|regard|take no notice of = phớt lờ
+There's an ___ of twenty minutes halfway through the concert.|interval|pause|gap|interval: giờ nghỉ giữa buổi diễn
+He gave up smoking for the ___ of his children.|sake|reason|care|for the sake of = vì lợi ích của
+If you drive that fast, your life is at ___.|risk|chance|trouble|at risk = gặp nguy cơ
+Write down the address ___ you forget it.|in case|even though|despite|in case = phòng khi
+We'll be late ___ we leave right now.|unless|provided|if|unless = trừ phi
+She spoke slowly ___ everyone could understand.|so that|in order|because of|so that + mệnh đề = để mà
+All the shops were open ___ the bakery.|except|apart|besides of|except = ngoại trừ; apart from
+I can't afford a holiday this year; I'm really ___.|hard up|scarce|low|hard up = túng thiếu
+A fire ___ in the kitchen during the night.|broke out|escaped|eloped|break out = bùng phát
+The road was closed; ___, we had to take another route.|therefore|so that|in order|therefore = do đó
+Everyone passed, with the ___ of Tom.|exception|except|apart|with the exception of = ngoại trừ
+Many people ___ to the plan to cut down the trees.|object|disapprove|criticize|object to; nhưng disapprove of
+You can borrow my bike ___ you bring it back tonight.|provided|unless|despite|provided = miễn là`,"Một chỗ trống thường chỉ hợp một từ vì giới từ đi kèm."),
+55:PR(`magnificent|occasion|tráng lệ, huy hoàng
+rough|guess|đại khái, phỏng chừng
+torrential|rain|(mưa) xối xả
+deadly|poison|chết người
+identical|twins|giống hệt nhau
+unwritten|law|bất thành văn
+active|volcano|đang hoạt động
+convenient|arrangement|thuận tiện
+practical|joke|(trò đùa) chơi khăm
+thorough|search|kỹ lưỡng
+disused|coal mine|bị bỏ hoang
+ambiguous|statement|mơ hồ, hai nghĩa
+residential|area|thuộc khu dân cư
+gifted|musician|có năng khiếu
+fatal|accident|gây tử vong
+brief|glimpse|ngắn ngủi
+golden|opportunity|quý như vàng
+roaring|fire|(lửa) cháy rừng rực
+flat|tyre|xẹp
+dense|fog|dày đặc`,"Kết hợp từ cố định: heavy rain, strong wind, không nói big rain."),
+56:W(`book|đặt chỗ; quyển sách|I'd like to ___ a table for two tonight.
+turkey|gà tây; nước Thổ Nhĩ Kỳ|We roasted a big ___ for the holiday dinner.|🦃
+bark|tiếng chó sủa; vỏ cây|The ___ of an old oak tree is rough to touch.
+space|vũ trụ; khoảng trống|There isn't enough ___ in the car for another bag.
+stable|chuồng ngựa; ổn định|The groom led the horse back into the ___.
+post|cột rào; gửi thư|Could you ___ this letter on your way to work?
+date|quả chà là; hẹn hò|He's nervous because he has a ___ with Linda tonight.
+chest|ngực; rương|The pirates hid their gold in a wooden ___.
+china|đồ sứ; nước Trung Quốc|These delicate cups are made of fine ___.
+fan|quạt máy; người hâm mộ|I'm a huge ___ of that football club.
+strike|đình công; đánh|The drivers are on ___ for higher pay.
+yard|thước Anh; cái sân|The children are playing in the back ___.
+back|ủng hộ; cái lưng|Carrying heavy boxes has hurt my ___.
+tip|bãi rác; tiền boa|We left the waiter a generous ___.
+degree|độ; bằng đại học|She has a ___ in economics.|🎓
+mine|của tôi; mỏ|The men work in a gold ___.`,"Một từ nhiều nghĩa: dựa vào ngữ cảnh để đoán. Nhiều từ vừa là danh từ vừa là động từ: a store (cửa hàng) / to store (cất trữ)."),
+57:W(`carpet|tấm thảm|We laid a soft red ___ on the living-room floor.
+adult|người lớn|You must be accompanied by an ___ if you are under twelve.
+vegetarian|người ăn chay|She is a ___, so she never eats meat.
+free speech|tự do ngôn luận|In a democracy, ___ lets people criticise the government.
+autobiography|tự truyện|The footballer wrote his own life story in an ___.
+babysitter|người trông trẻ|We hired a ___ so we could go out for the evening.
+celebrity|người nổi tiếng|Photographers follow the ___ wherever she goes.
+cigarettes|thuốc lá điếu|The shop is not allowed to sell ___ to children.|🚬
+net|tấm lưới|The fisherman threw his ___ into the sea.
+cash|tiền mặt|We don't accept cards, so please pay in ___.|💵
+expert|chuyên gia|Ask an ___ on antiques how old this vase is.
+hole|cái lỗ|The dog dug a deep ___ in the garden.|🕳️
+employer|người chủ, nhà tuyển dụng|My ___ pays me at the end of each month.
+funeral|đám tang|Hundreds of people wore black at his ___.|⚰️
+alarm clock|đồng hồ báo thức|My ___ didn't ring, so I overslept.|⏰`,"-ee và -er: employer là người thuê, employee là người làm thuê."),
+58:PR(`crater|crate|miệng hố|crate = thùng gỗ
+tissue|issue|khăn giấy, mô|issue = vấn đề
+brush|bush|bàn chải|bush = bụi cây
+split|spit|chẻ, tách|spit = khạc nhổ
+rang|rag|đã reo (chuông)|rag = giẻ rách
+smack|sack|phát, tát|sack = sa thải
+clause|cause|mệnh đề, điều khoản|cause = gây ra
+vomit|omit|nôn|omit = bỏ sót, lược đi
+career|carer|sự nghiệp|carer = người chăm sóc
+shell|hell|vỏ sò|hell = địa ngục
+comet|come|sao chổi|come = đến
+hint|hit|lời gợi ý|hit = trúng
+chain|chin|dây xích|chin = cằm
+cheeky|cheek|láu lỉnh|cheek = má
+crop|cop|vụ mùa|cop = cảnh sát
+breast|beast|ngực|beast = thú dữ
+broad|road|rộng|road = con đường
+shook|hook|đã lắc|hook = lưỡi câu
+valley|alley|thung lũng|alley = ngõ hẻm
+exist|exit|tồn tại|exit = lối ra`,"Bớt một chữ cái cũng tạo ra từ mới; luyện giúp nhớ chính tả."),
+59:PR(`things|items|đồ vật, món
+stop|cease|ngừng
+predict|forecast|dự đoán
+guess|estimate|ước lượng
+unique|different|riêng, khác biệt
+bother|trouble|làm phiền
+results|consequences|hậu quả
+join|link|nối, liên kết
+change|alter|thay đổi
+quick|hasty|vội vàng
+groups|categories|nhóm, loại
+amusing|humorous|vui, hài hước`,"Từ đồng nghĩa khác nhau về độ trang trọng: stop (thường) và cease (trang trọng)."),
+60:MC(`Which word is not a natural disaster? ___|bucket|flood|earthquake|bucket là cái xô; còn có hurricane (bão)
+Which word is not something that covers an animal? ___|jaw|feather|fur|jaw là hàm; còn lại là lông vũ, lông thú, da (skin)
+Which word is not an abstract noun? ___|prison|freedom|poverty|prison là nơi chốn cụ thể
+Which word is not a profession? ___|shaver|hairdresser|surgeon|shaver là máy cạo râu
+Which word cannot mean what a book is about? ___|object|topic|theme|object = đồ vật, mục tiêu; còn có subject
+Which word is not a part of speech? ___|objective|adjective|preposition|objective = mục tiêu
+Which word is not a type of road user? ___|psychiatrist|pedestrian|cyclist|psychiatrist = bác sĩ tâm thần
+Which word is not a subject to study? ___|laundry|physics|philosophy|laundry = đồ giặt
+Which adjective cannot describe a person? ___|delicious|optimistic|obedient|delicious dùng cho đồ ăn; còn có practical
+Which word has nothing to do with computers? ___|programme|scanner|modem|programme (Anh) là chương trình TV; máy tính dùng program
+Which word is not a machine? ___|jug|pump|motor|jug = bình rót
+Which word is not an item of clothing? ___|goat|pyjamas|scarf|goat = con dê
+Which word is not a weapon? ___|mint|spear|rifle|mint = bạc hà; còn có bow (cung)
+Which word is not a source of light? ___|whistle|torch|candle|whistle = cái còi
+Which word is not a part of a building? ___|district|tower|basement|district = quận, khu vực`,"Tìm điểm chung của phần lớn các từ trước, rồi loại từ khác loại.")
+};
+const TITLES=`Containers|Useful everyday phrases|The press|Tools and equipment|Word building 1|What are they like?|Outside the house|Too many words|Choose the word 1|Education|Crash, bang, whirr!|Prepositions|Phrasal verbs 1|Word building 2|Let's watch TV!|Parts of the body|Words beginning with in-|What is it part of?|Computers|'Parts of the body' expressions|Insects|Phrasal verbs 2|Classifications|Shapes|Confusing words 1|Word building 3|Fruit and vegetables|Cars and roads|At the cinema|The art world|Definitions – the language of business|Add a letter|Cartoons|The island of San Cristobal|Connections|Puzzle it out – who won the FA Cup?|Words ending in -o|Phrasal verbs 3|British and American English|Fact or fantasy?|Prepositions after verbs|Newspaper misprints|The environment|Musical instruments|Choose the word 2|Synonyms 1|Confusing words 2|Definitions – money words|Right or wrong?|Rhyming words|Anagrams|Feelings|Who said that?|Choose the word 3|Adjectives and nouns|One word, two meanings|Crazy definitions|Take away a letter|Synonyms 2|Odd one out`.split("|");
+const rows=s=>s.trim().split("\n").map(l=>l.split("|"));
+const UNITS=TITLES.map((t,k)=>{
+  const o=N[k+1],u={t,tip:o.tip,type:o.type};
+  u.items=rows(o.d).map(c=>u.type==="words"?{w:c[0],vi:c[1],s:c[2],pic:c[3]}
+    :u.type==="pairs"?{w:c[0],b:c[1],vi:c[2],note:c[3]}
+    :{s:c[0],a:c[1],opts:[c[1],c[2],c[3]],why:c[4]});
+  if(u.type==="pairs"){
+    const long=u.items.filter(x=>x.b.trim().split(/\s+/).length>=3).length>u.items.length/2;
+    u.v=u.items.map(x=>long
+      ?{w:x.w,s:x.b+" → ___",vi:"từ có nghĩa: “"+x.b+"” ("+x.vi+")",q:"Từ nào có nghĩa: “"+x.b+"”?",note:x.note}
+      :{w:x.b,s:x.w+" ("+x.vi+") → ___",vi:"đi cặp với “"+x.w+"” ("+x.vi+")",q:"Từ nào đi cặp với “"+x.w+"” ("+x.vi+")?",note:x.note});
+  }
+  if(u.type==="mc")u.v=u.items.map(x=>({w:x.a,s:x.s,vi:x.why,front:x.s.split("___").join("＿＿＿"),hear:x.s.split("___").join(" blank "),q:"Chọn từ đúng cho chỗ trống."}));
+  return u;
+});
+
+const app=document.getElementById("app");
+const KEY="vocab4-60bai-v4";
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(i,mode,score,total){
+  const k=i+":"+mode,p=Math.round(score/total*100);
+  store[k]=Math.max(p,store[k]||0);
+  try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+function h(tag,attrs={},...kids){
+  const el=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs)){if(k.startsWith("on"))el[k]=v;else el.setAttribute(k,v)}
+  el.append(...kids.flat().filter(x=>x!=null&&x!==false));
+  return el;
+}
+function say(...texts){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)});
+}
+const full=(s,w)=>s.split("___").join(w);
+const blanked=s=>full(s," blank ");
+/* Phím tắt: mỗi màn hình tự gán num / enter / ctrl */
+let keys={},ctrlAlone=false;
+document.addEventListener("keydown",e=>{
+  if(e.key==="Control"){if(!e.repeat)ctrlAlone=true;return}
+  ctrlAlone=false;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const tag=e.target.tagName;
+  if(/^[1-4]$/.test(e.key)&&keys.num&&tag!=="INPUT"&&tag!=="SELECT"){e.preventDefault();keys.num(+e.key-1)}
+  else if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&keys.arrow&&!e.shiftKey){
+    const d=e.key==="ArrowLeft"?-1:1,t=e.target;
+    /* trong ô đang gõ: chỉ chuyển khi con trỏ đã ở đầu/cuối */
+    if(tag==="INPUT"&&(t.selectionStart!==t.selectionEnd||t.selectionStart!==(d<0?0:t.value.length)))return;
+    e.preventDefault();keys.arrow(d,t);
+  }
+  else if(e.key==="Enter"&&keys.enter&&tag!=="BUTTON"){e.preventDefault();if(!e.repeat)keys.enter(e.target)}
+});
+document.addEventListener("keyup",e=>{
+  if(e.key==="Control"&&ctrlAlone&&keys.ctrl)keys.ctrl();
+  if(e.key==="Control")ctrlAlone=false;
+});
+document.addEventListener("mousedown",()=>ctrlAlone=false);
+/* Dạng điền: Enter sang ô kế, ô cuối thì chấm điểm; Ctrl đọc câu đang làm */
+function fieldKeys(body,autoRead){
+  const fields=[...body.querySelectorAll(".q input,.q select")];
+  let last=fields[0];
+  const open=()=>[...body.querySelectorAll(".q input,.q select")].filter(f=>!f.closest(".q").hidden);
+  body.addEventListener("focusin",e=>{
+    if(!fields.includes(e.target))return;
+    last=e.target;
+    if(autoRead)say(e.target.closest(".q").speech()[0]);
+  });
+  keys={
+    arrow:(d,t)=>{const list=open(),n=list.indexOf(t),f=list[n<0?0:n+d];if(f)f.focus()},
+    enter:t=>{
+      const list=open(),n=list.indexOf(t);
+      if(n<0&&list.length)list[0].focus();
+      else if(n<list.length-1)list[n+1].focus();
+      else body.querySelector("button.primary:not([hidden])")?.click();
+    },
+    ctrl:()=>{const q=last.closest(".q");if(q.speech)say(...q.speech(/^(ok|bad)$/.test(last.className)))}
+  };
+  fields[0].focus({preventScroll:true});
+}
+const sayBtn=t=>h("button",{class:"say","aria-label":"Nghe "+t,onclick:e=>{e.stopPropagation();say(t)}},"🔊");
+
+function home(){
+  keys={};
+  const search=()=>dictionary();
+  app.replaceChildren(
+    h("div",{class:"row"},h("button",{class:"primary",onclick:search},"📖 Tra danh sách từ A–Z")),
+    h("div",{class:"grid"},UNITS.map((u,i)=>{
+      const done=Object.entries(store).filter(([k])=>k.split(":")[0]==i).map(x=>x[1]);
+      return h("button",{class:"unit",onclick:()=>openUnit(i)},
+        h("span",{class:"num"},String(i+1)),
+        h("span",{},h("b",{},u.t),h("br"),h("span",{class:"small"},u.items.length+" mục"),
+          done.length?h("span",{class:"small"},h("br"),"⭐ Cao nhất: "+Math.max(...done)+"%"):null));
+    })));
+  scrollTo(0,0);
+}
+
+const MODES={
+  words:[["flash","Thẻ nhớ"],["pic","Nhìn hình"],["fill","Điền từ"],["quiz","Trắc nghiệm"],["spell","Nghe & viết"],["cross","Ô chữ"]],
+  pairs:[["flash","Thẻ nhớ"],["fill","Điền từ"],["quiz","Trắc nghiệm"],["spell","Nghe & viết"],["cross","Ô chữ"],["match","Ghép cặp"]],
+  mc:[["flash","Thẻ nhớ"],["fill","Điền từ"],["quiz","Trắc nghiệm"],["spell","Nghe & viết"],["cross","Ô chữ"]]
+};
+const uniq=a=>{const seen=new Set();return a.filter(x=>{const k=x.w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};
+const lettersOnly=a=>a.map(x=>({...x,w:x.w.replace(/[^a-z]/gi,"")})).filter(x=>x.w.length>=3);
+const viewOf=(u,m)=>{
+  if(m==="cross"&&u.type==="words")return {...u,items:uniq(lettersOnly(u.items))};
+  if(u.type==="words"||!u.v)return u;
+  if(m==="match"||(m==="flash"&&u.type==="pairs")||(m==="quiz"&&u.type==="mc"))return u;
+  return {...u,type:"words",items:m==="cross"?uniq(lettersOnly(u.v)):u.v};
+};
+const available=(u0,m)=>{const u=viewOf(u0,m);return (m!=="pic"||u.items.filter(x=>x.pic).length>=6)&&(m!=="cross"||u.items.filter(x=>/^[a-z]+$/i.test(x.w)).length>=6)};
+function openUnit(i,mode){
+  const u=UNITS[i];
+  const modes=MODES[u.type].filter(([m])=>available(u,m));
+  if(i===50)modes.unshift(["anag","Đảo chữ"]);
+  mode=mode||modes[0][0];
+  scrollTo(0,0);
+  const body=h("div");
+  app.replaceChildren(
+    h("div",{class:"row"},h("button",{onclick:home},"← 60 bài"),
+      i>0&&h("button",{onclick:()=>openUnit(i-1)},"‹ Bài "+i),
+      i<UNITS.length-1&&h("button",{onclick:()=>openUnit(i+1)},"Bài "+(i+2)+" ›")),
+    h("h2",{},"Bài "+(i+1)+": "+u.t),
+    h("div",{class:"row"},modes.map(([m,n])=>h("button",{class:m===mode?"on":"","data-mode":m,onclick:()=>openUnit(i,m)},n))),
+    body,
+    h("div",{class:"tip"},"🔍 "+u.tip));
+  keys={};
+  ({flash,pic,fill,quiz,spell,cross,match,anag})[mode](body,viewOf(u,mode),i);
+  if(["pic","fill","spell","match","anag"].includes(mode))fieldKeys(body,mode==="spell");
+  const help={quiz:"1 2 3 4: chọn đáp án · Enter hoặc →: câu tiếp · ←: câu trước · Ctrl: nghe lại · Câu sai sẽ hỏi lại đến khi đúng",flash:"Space: lật thẻ · ← →: chuyển thẻ · Enter: thẻ tiếp · Ctrl: nghe từ và câu",cross:""}[mode]??"← →: chuyển câu · Enter: ô tiếp theo (ô cuối: chấm điểm) · Ctrl: nghe câu đang làm";
+  if(help)body.prepend(h("p",{class:"small"},"⌨️ "+help));
+}
+
+function checker(body,i,mode,checks){
+  const out=h("b",{role:"status"});
+  let left=checks.map((_,k)=>k),scored=false,review=false;
+  const rowOf=()=>[...body.querySelectorAll(".card > .q, .pics > .q")];
+  const btn=h("button",{class:"primary",onclick:()=>review?retry():grade()},"Chấm điểm");
+  function grade(){
+    const wrong=left.filter(k=>!checks[k]());
+    const right=checks.length-wrong.length;
+    if(!scored){save(i,mode,right,checks.length);scored=true}
+    left=wrong;
+    if(!wrong.length){out.textContent="🎉 Đúng cả "+checks.length+"/"+checks.length;btn.hidden=true;return}
+    review=true;
+    out.textContent="Đúng "+right+"/"+checks.length+". Xem đáp án rồi làm lại câu sai.";
+    btn.textContent="Làm lại "+wrong.length+" câu sai";
+  }
+  function retry(){
+    review=false;btn.textContent="Chấm điểm";out.textContent="Còn "+left.length+" câu.";
+    if(mode==="cross"){
+      body.querySelectorAll(".cw input.bad").forEach(el=>{el.value="";el.className=""});
+      return;
+    }
+    const rows=rowOf();
+    if(!rows.length)return;
+    const parent=rows[0].parentNode;
+    rows.forEach(r=>{
+      const el=r.querySelector("input,select");
+      if(el.className==="ok"){r.hidden=true;return}
+      el.value="";el.className="";
+      const fb=r.querySelector(".fb");fb.textContent="";fb.className="";
+    });
+    shuffle(rows.filter(r=>!r.hidden)).forEach(r=>parent.append(r));
+    body.dispatchEvent(new Event("retry"));
+    const next=parent.querySelector(".q:not([hidden]) input, .q:not([hidden]) select");
+    if(next)next.focus();
+  }
+  body.append(h("div",{class:"row"},btn,
+    h("button",{onclick:()=>openUnit(i,mode)},"Làm lại từ đầu"),out));
+}
+function mark(el,fb,ok,answer){
+  el.className=ok?"ok":"bad";
+  fb.className="fb "+(ok?"ok":"bad");
+  fb.textContent=ok?"✓":"✗ "+answer;
+  return ok;
+}
+
+function flash(body,u){
+  let order=u.items,n=0,back=false;
+  const card=h("div",{class:"card flash",tabindex:"0"}),count=h("span",{class:"small"});
+  function draw(){
+    const x=order[n];count.textContent=(n+1)+"/"+order.length;
+    card.replaceChildren(...(back?[
+      h("div",{class:"big"},u.type==="pairs"?x.b:x.vi),
+      h("div",{},u.type==="pairs"?x.w+" = "+x.vi:x.s.replace("___",x.w)),
+      x.note?h("div",{class:"small"},x.note):""
+    ]:[
+      x.pic?h("div",{class:"emo"},x.pic):"",
+      x.front?h("div",{},x.front):h("div",{class:"big"},x.w),sayBtn(x.hear||x.w),
+      h("div",{class:"small"},"Bấm vào thẻ để lật")
+    ]));
+  }
+  const flip=()=>{back=!back;draw()};
+  card.onclick=flip;
+  card.onkeydown=e=>{if(e.key===" "){e.preventDefault();flip()}};
+  const auto=()=>say(order[n].hear||order[n].w);
+  const go=d=>{n=(n+d+order.length)%order.length;back=false;draw();auto()};
+  keys={
+    enter:()=>go(1),
+    arrow:d=>go(d),
+    ctrl:()=>{const x=order[n];u.type==="pairs"?say(x.w,x.b):say(x.w,full(x.s,x.w))}
+  };
+  body.append(card,h("div",{class:"row"},
+    h("button",{onclick:()=>go(-1)},"← Trước"),
+    h("button",{class:"primary",onclick:()=>go(1)},"Tiếp →"),
+    h("button",{onclick:()=>{order=shuffle(order);n=0;back=false;draw();auto()}},"🔀 Xáo trộn"),count));
+  draw();auto();
+}
+
+function selectFrom(list){
+  return h("select",{},h("option",{value:""},"— chọn —"),list.map(w=>h("option",{value:w},w)));
+}
+function pic(body,u,i){
+  const items=shuffle(u.items.filter(x=>x.pic)),words=items.map(x=>x.w).sort(),checks=[];
+  body.append(h("p",{},"Chọn từ đúng cho mỗi hình."),h("div",{class:"pics"},items.map(x=>{
+    const s=selectFrom(words),fb=h("div");
+    checks.push(()=>mark(s,fb,s.value===x.w,x.w));
+    return Object.assign(h("div",{class:"q"},h("div",{class:"emo"},x.pic),s,fb),{speech:done=>done?[x.w,full(x.s,x.w)]:[blanked(x.s)]});
+  })));
+  checker(body,i,"pic",checks);
+}
+function match(body,u,i){
+  const words=u.items.map(x=>x.b).sort(),checks=[];
+  body.append(h("p",{},"Chọn từ tương ứng ở bên phải."),h("div",{class:"card"},shuffle(u.items).map((x,n)=>{
+    const s=selectFrom(words),fb=h("span");
+    checks.push(()=>{const ok=mark(s,fb,s.value===x.b,x.b);if(x.note)fb.textContent+=" · "+x.note;return ok});
+    return Object.assign(h("div",{class:"q"},h("b",{class:"n"},String(n+1)),x.w+" ("+x.vi+") → ",s,fb),{speech:done=>done?[x.w,x.b]:[x.w]});
+  })));
+  checker(body,i,"match",checks);
+}
+
+function fill(body,u,i){
+  const items=shuffle(u.items),inputs=[],checks=[];
+  let current=null;
+  const chips=u.items.map(x=>x.w).sort().map(w=>h("button",{onclick:()=>{
+    const t=current&&!current.value?current:inputs.find(a=>!a.value);
+    if(t){t.value=w;current=null;sync()}
+  }},w));
+  function sync(){const used=inputs.map(a=>norm(a.value));chips.forEach(c=>c.classList.toggle("used",used.includes(norm(c.textContent))))}
+  body.append(h("p",{},"Bấm vào từ trong khung (hoặc tự gõ) để điền vào chỗ trống."),h("div",{class:"bank"},chips),
+    h("div",{class:"card"},items.map((x,n)=>{
+      const [a,b]=x.s.split("___");
+      const inp=h("input",{size:"15",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Câu "+(n+1)}),fb=h("span");
+      inp.onfocus=()=>current=inp;inp.oninput=sync;inputs.push(inp);
+      checks.push(()=>mark(inp,fb,norm(inp.value)===norm(x.w),x.w));
+      return Object.assign(h("div",{class:"q"},h("b",{class:"n"},String(n+1)),a,inp,b,fb),{speech:done=>done?[x.w,full(x.s,x.w)]:[blanked(x.s)]});
+    })));
+  checker(body,i,"fill",checks);
+  body.addEventListener("retry",sync);
+}
+
+function quiz(body,u,i){
+  const isMc=u.type==="mc";
+  const make=(x,retry)=>({x,retry,pick:null,
+    opts:shuffle(isMc?x.opts:[x.w,...shuffle(u.items.filter(y=>y!==x)).slice(0,3).map(y=>y.w)])});
+  const items=shuffle(u.items).map(x=>make(x,false)),total=items.length;
+  let n=0;
+  const box=h("div",{class:"card"});
+  body.append(box);
+  const right=q=>q.pick!==null&&q.opts[q.pick]===(isMc?q.x.a:q.x.w);
+  const learned=()=>items.filter(right).length;
+  const first=()=>items.filter(q=>!q.retry&&right(q)).length;
+  const blur=()=>{if(document.activeElement)document.activeElement.blur()};
+  const go=d=>{
+    if(n+d<0)return;
+    if(n+d>=items.length){
+      const skipped=items.findIndex(q=>q.pick===null);
+      if(skipped<0)return finish();
+      n=skipped;
+    }else n+=d;
+    show();
+    const q=items[n];
+    if(q.pick!==null)say(isMc?full(q.x.s,q.x.a):q.x.w);
+  };
+  function show(){
+    const q=items[n],x=q.x,answer=isMc?x.a:x.w,done=q.pick!==null;
+    const speech=()=>q.pick!==null?(isMc?[full(x.s,answer)]:[answer,full(x.s,answer)]):[blanked(x.s)];
+    const btns=q.opts.map((o,k)=>{
+      const b=h("button",{onclick:()=>{
+        if(q.pick!==null)return;
+        q.pick=k;
+        if(!right(q))items.push(make(x,true));
+        show();say(...speech());
+      }},(k+1)+". "+o);
+      if(done){b.disabled=true;if(o===answer)b.className="ok";else if(k===q.pick)b.className="bad"}
+      return b;
+    });
+    const prev=h("button",{onclick:()=>go(-1)},"← Câu trước");
+    prev.disabled=n===0;
+    box.replaceChildren(
+      h("div",{class:"small"},(q.retry?"🔁 Làm lại · ":"")+"Câu "+(n+1)+"/"+items.length+" · Đã đúng "+learned()+"/"+total),
+      isMc?h("p",{},x.s):x.q?h("p",{},x.q):h("p",{},"Từ nào có nghĩa là “"+x.vi+"”?",h("br"),x.s),
+      h("div",{class:"opts"},btns),
+      h("p",{role:"status"},done?(right(q)?"✓ ":"✗ Câu này sẽ hỏi lại. ")+(isMc?x.why:full(x.s,answer)):""),
+      h("div",{class:"row"},prev,
+        h("button",{class:done?"primary":"",onclick:()=>go(1)},"Câu tiếp →"),
+        h("button",{onclick:()=>say(...speech())},"🔊 Nghe (Ctrl)")));
+    keys={num:k=>btns[k]&&btns[k].click(),enter:()=>{if(q.pick!==null)go(1)},arrow:go,ctrl:()=>say(...speech())};
+    blur();
+  }
+  function finish(){
+    save(i,"quiz",first(),total);
+    box.replaceChildren(h("h3",{role:"status"},"🎉 Bạn đã làm đúng cả "+total+" câu"),
+      h("p",{},"Đúng ngay lần đầu: "+first()+"/"+total),
+      h("button",{class:"primary",onclick:()=>openUnit(i,"quiz")},"Làm lại từ đầu (Enter)"));
+    keys={enter:()=>openUnit(i,"quiz"),arrow:d=>{if(d<0)show()}};
+    blur();
+  }
+  show();
+}
+
+function spell(body,u,i){
+  const checks=[];
+  body.append(h("p",{},"Nghe, xem nghĩa rồi viết từ tiếng Anh."),h("div",{class:"card"},shuffle(u.items).map((x,n)=>{
+    const inp=h("input",{autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Từ số "+(n+1)}),fb=h("span");
+    checks.push(()=>mark(inp,fb,norm(inp.value)===norm(x.w),x.w));
+    return Object.assign(h("div",{class:"q"},h("b",{class:"n"},String(n+1)),sayBtn(x.w)," "+x.vi+" ",inp,fb),{speech:()=>[x.w,full(x.s,x.w)]});
+  })));
+  checker(body,i,"spell",checks);
+}
+
+function anag(body,u,i){
+  const checks=[];
+  body.append(h("p",{},"Sắp xếp lại các chữ cái thành từ đúng."),h("div",{class:"card"},shuffle(u.items).map((x,n)=>{
+    let m=x.w;while(m===x.w)m=shuffle([...x.w]).join("");
+    const inp=h("input",{autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Từ số "+(n+1)}),fb=h("span");
+    checks.push(()=>mark(inp,fb,norm(inp.value)===x.w,x.w));
+    return Object.assign(h("div",{class:"q"},h("b",{class:"n"},String(n+1)),h("b",{},m.toUpperCase())," ("+x.vi+") ",inp,fb),{speech:done=>done?[x.w,full(x.s,x.w)]:[blanked(x.s)]});
+  })));
+  checker(body,i,"anag",checks);
+}
+
+/* Tạo ô chữ: đặt từng từ sao cho giao nhau với từ đã có */
+function layout(items){
+  let best=null;
+  for(let t=0;t<60;t++){
+    const grid=new Map(),placed=[];
+    const get=(r,c)=>grid.get(r+","+c);
+    const words=shuffle(items.filter(x=>/^[a-z]+$/i.test(x.w))).sort((a,b)=>t%2?0:b.w.length-a.w.length);
+    const fits=(w,r,c,d)=>{
+      const dr=d,dc=1-d;let cross=0;
+      if(get(r-dr,c-dc)||get(r+dr*w.length,c+dc*w.length))return 0;
+      for(let k=0;k<w.length;k++){
+        const y=r+dr*k,x=c+dc*k,g=get(y,x);
+        if(g){if(g.ch!==w[k]||g.d[d])return 0;cross++}
+        else if(get(y+dc,x+dr)||get(y-dc,x-dr))return 0;
+      }
+      return cross;
+    };
+    const put=(item,r,c,d)=>{
+      const w=item.w.toLowerCase();
+      for(let k=0;k<w.length;k++){
+        const key=(r+d*k)+","+(c+(1-d)*k),g=grid.get(key)||{ch:w[k],d:{}};
+        g.d[d]=true;grid.set(key,g);
+      }
+      placed.push({item,r,c,d});
+    };
+    words.forEach((item,n)=>{
+      const w=item.w.toLowerCase();
+      if(!n)return put(item,0,0,0);
+      const cand=[];
+      for(const[key,g]of grid){
+        const[y,x]=key.split(",").map(Number);
+        for(let k=0;k<w.length;k++){
+          if(w[k]!==g.ch)continue;
+          for(const d of[0,1]){const r=y-d*k,c=x-(1-d)*k;if(fits(w,r,c,d))cand.push([r,c,d])}
+        }
+      }
+      if(cand.length)put(item,...shuffle(cand)[0]);
+    });
+    if(!best||placed.length>best.placed.length)best={grid,placed};
+  }
+  return best;
+}
+function cross(body,u,i){
+  const {grid,placed}=layout(u.items);
+  const pts=[...grid.keys()].map(k=>k.split(",").map(Number));
+  const r0=Math.min(...pts.map(p=>p[0])),r1=Math.max(...pts.map(p=>p[0]));
+  const c0=Math.min(...pts.map(p=>p[1])),c1=Math.max(...pts.map(p=>p[1]));
+  placed.sort((a,b)=>a.r-b.r||a.c-b.c);
+  const nums=new Map();
+  placed.forEach(p=>{const k=p.r+","+p.c;if(!nums.has(k))nums.set(k,nums.size+1);p.n=nums.get(k)});
+  const cells=new Map();let dir=0;
+  const table=h("table",{class:"cw"});
+  for(let r=r0;r<=r1;r++){
+    const tr=h("tr");
+    for(let c=c0;c<=c1;c++){
+      const k=r+","+c,g=grid.get(k);
+      if(!g){tr.append(h("td"));continue}
+      const inp=h("input",{maxlength:"1",autocomplete:"off",autocapitalize:"off","aria-label":"Ô chữ"});
+      inp.onfocus=()=>{if(!g.d[dir])dir=1-dir;inp.select()};
+      inp.onclick=()=>inp.select();
+      inp.oninput=()=>{if(inp.value){const nx=cells.get((r+dir)+","+(c+1-dir));if(nx)nx.focus()}};
+      inp.onkeydown=e=>{if(e.key==="Backspace"&&!inp.value){const pv=cells.get((r-dir)+","+(c-1+dir));if(pv){e.preventDefault();pv.focus()}}};
+      cells.set(k,inp);
+      tr.append(h("td",{class:"c"},nums.has(k)?h("sup",{},String(nums.get(k))):null,inp));
+    }
+    table.append(tr);
+  }
+  const clues=d=>h("div",{class:"card"},h("b",{},d?"Hàng dọc (Down)":"Hàng ngang (Across)"),
+    placed.filter(p=>p.d===d).map(p=>h("div",{class:"q",onclick:()=>{dir=d;cells.get(p.r+","+p.c).focus()}},
+      h("b",{class:"n"},String(p.n)),p.item.s+" ("+p.item.vi+", "+p.item.w.length+" chữ cái)")));
+  body.append(h("div",{class:"cwbox"},table),clues(0),clues(1));
+  const checks=placed.map(p=>()=>{
+    let ok=true;
+    [...p.item.w.toLowerCase()].forEach((ch,k)=>{
+      const el=cells.get((p.r+p.d*k)+","+(p.c+(1-p.d)*k));
+      const good=el.value.toLowerCase()===ch;
+      el.className=good?"ok":el.value?"bad":"";
+      if(!good)ok=false;
+    });
+    return ok;
+  });
+  checker(body,i,"cross",checks);
+}
+
+function dictionary(){
+  keys={};
+  const all=UNITS.flatMap(u=>u.type==="mc"?[]:u.items.map(x=>({...x,unit:"Bài "+(UNITS.indexOf(u)+1)+": "+u.t}))).sort((a,b)=>a.w.localeCompare(b.w));
+  const tb=h("tbody");
+  const q=h("input",{placeholder:"Tìm từ tiếng Anh hoặc nghĩa…",size:"30"});
+  const draw=()=>{const k=norm(q.value);tb.replaceChildren(...all.filter(x=>norm(x.w+" "+x.vi).includes(k)).map(x=>
+    h("tr",{},h("td",{},sayBtn(x.w)),h("td",{},h("b",{},x.w),x.b?" · "+x.b:""),h("td",{},x.vi,h("div",{class:"small"},x.unit)))))};
+  q.oninput=draw;
+  app.replaceChildren(h("div",{class:"row"},h("button",{onclick:home},"← 60 bài"),q),h("table",{class:"list"},tb));
+  draw();scrollTo(0,0);
+}
+document.getElementById("home").onclick=home;
+home();
+</script>
+</body>
+</html>
